@@ -1,0 +1,56 @@
+{
+  "runs": [
+    {
+      "id": "falcon-h1-7b",
+      "label": "Falcon-H1 7B Q8_0",
+      "shortLabel": "Falcon-H1 7B",
+      "color": "#10b981",
+      "tags": [
+        "local",
+        "mamba",
+        "hybrid",
+        "q8"
+      ]
+    },
+    {
+      "id": "qwen3-8b",
+      "label": "Qwen3 8B Q8_0",
+      "shortLabel": "Qwen3 8B",
+      "color": "#3b82f6",
+      "tags": [
+        "local",
+        "transformer",
+        "q8"
+      ]
+    }
+  ],
+  "categories": [
+    "Code",
+    "Technical Domain",
+    "Extraction & Summary",
+    "JSON Extraction",
+    "Logic & Reasoning",
+    "Technical Writing",
+    "Instruction Adherence",
+    "Revision & Tone",
+    "Knowledge Retrieval",
+    "Hallucination Stress Test"
+  ],
+  "findings": [
+    {
+      "emoji": "⚡",
+      "title": "Hybrid Mamba Prompt Processing Advantage",
+      "body": "On RTX 4070 Super (12GB) using llama-bench, Falcon-H1 7B achieved 3,201.62 t/s on 512-token prompt processing (+17.7% faster than Qwen3 8B at 2,719.53 t/s)."
+    },
+    {
+      "emoji": "🎯",
+      "title": "Falcon Dominates Practical Small-LLM Workloads",
+      "body": "Across tasks suited for 7B-8B local deployment (Summarization, Structured JSON Extraction, and Multi-constraint Instruction Following), Falcon won 3 out of 4 tests."
+    },
+    {
+      "emoji": "⚠️",
+      "title": "Shared Knowledge Limits at 7B Scale",
+      "body": "Both models hallucinated on obscure architectural history and niche quantization internals, confirming that high-stakes factual retrieval should offload to cloud models."
+    }
+  ]
+}

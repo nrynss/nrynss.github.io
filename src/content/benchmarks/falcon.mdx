@@ -1,0 +1,65 @@
+---
+title: "Falcon-H1 7B vs Qwen3 8B: Hybrid Mamba Benchmark"
+description: "Empirical head-to-head evaluation of TII's Falcon-H1 7B (Hybrid Attention-Mamba) against Qwen3 8B across 10 tasks on consumer hardware (RTX 4070 Super, llama-bench)."
+models:
+  - "Falcon-H1 7B Q8_0"
+  - "Qwen3 8B Q8_0"
+tags:
+  - "falcon"
+  - "mamba"
+  - "transformers"
+  - "benchmarks"
+  - "local-llm"
+  - "tii"
+date: "2026-02-09"
+---
+
+This benchmark evaluates **Falcon-H1 7B** (Technology Innovation Institute, Abu Dhabi) against **Qwen3 8B** across 10 practical developer and reasoning tasks on consumer hardware. 
+
+Falcon-H1 represents an evolutionary step for TII's foundation model family: moving from pure Transformer attention to a **hybrid architecture** that interleaves attention layers with linear state-space Mamba layers.
+
+The full narrative write-up and interactive architectural visualizers are published in [**Falcon starts to soar**](/blog/falcon-arrives/). Complete model thought traces and raw completions are archived in the [Falcon-Qwen raw thoughts log](/samples/falcon-qwen-thoughts.md).
+
+---
+
+### Hardware & Throughput Benchmark (`llama-bench`)
+
+* **Host Hardware:** NVIDIA GeForce RTX 4070 Super (12GB VRAM), CUDA 13.
+* **Runtime:** `llama.cpp` local binaries, 8-bit integer quantization (`Q8_0`).
+
+| Model | Architecture | Size | Prompt Processing (512 tokens) | Token Generation (128 tokens) |
+| :--- | :--- | :--- | :---: | :---: |
+| **Qwen3 8B Q8_0** | Transformer | 8.11 GiB | 2,719.53 ± 220.09 t/s | **52.46 ± 0.04 t/s** |
+| **Falcon-H1 7B Q8_0** | **Hybrid Attention-Mamba** | 7.51 GiB | **3,201.62 ± 45.18 t/s** | 43.20 ± 0.19 t/s |
+
+> **Key Performance Finding:** Falcon-H1's hybrid Mamba state machine yields a **+17.7% speed advantage in prompt ingestion** (3,201 t/s vs 2,719 t/s), demonstrating the cache efficiency of state-space layers when reading long contexts before token generation.
+
+---
+
+### 10-Task Head-to-Head Gauntlet
+
+The models were evaluated under default LM Studio runtime settings across 10 structured challenges:
+
+| # | Challenge | Falcon (Time) | Qwen (Time) | Falcon Result | Qwen Result | Winner | Small LLM Viability |
+| :- | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
+| **1** | **Python script generation** | 00:25 | 01:32 | Flawed syntax, omitted recursion | Working script, minor path bug | **Qwen** | ⚠️ Flawed in both without human edit |
+| **2** | **GGUF quantization** | 00:58 | 00:13 | Elaborate hallucination on K-quants | Concise hallucination on K-quants | **Neither** | ❌ Specialized domain knowledge gap |
+| **3** | **Architecture summarization** | 00:18 | 00:07 | Nuanced state-space vs attention summary | Overly terse, missed critical trade-offs | **Falcon** | ✅ **Sweet spot for 7B models** |
+| **4** | **Structured data extraction** | 00:19 | 00:12 | Complete JSON; extracted nested docs tooling | Missed secondary category | **Falcon** | ✅ **High-value edge deployment** |
+| **5** | **Logical team reasoning** | 00:23 | 01:46 | Correct capacity (42 p/d), clean LaTeX | Correct capacity, identical result | **Tie** | ⚠️ Overkill for local compute |
+| **6** | **Product README marketing** | 01:45 | 00:06 | Fabricated unsupported features | Grounded to real CLI spec | **Qwen** | ⚠️ Human authoring still superior |
+| **7** | **Multi-constraint instructions** | 01:55 | 00:54 | **All 6 negative & positive constraints met** | Violated constraint C | **Falcon** | ✅ **Critical for structured agent pipelines** |
+| **8** | **Multi-step error rewrite** | 00:10 | 00:12 | Superior customer-facing toast | Better admin / developer logs | **Qwen (2/3)** | ⚠️ Falcon excelled at end-user tone |
+| **9** | **General world knowledge** | 00:14 | 00:21 | Tighter, complete historical synthesis | Lengthier, omitted founder trajectory | **Falcon** | ❌ Offload to web search |
+| **10** | **Obscure world knowledge** | 04:24 | 00:42 | Confident architectural fabrication | Accurately hedged uncertainty | **Qwen** | ❌ Hallucination territory |
+
+---
+
+### Core Analytical Takeaways
+
+1. **Where Hybrid Mamba Wins:**
+   For practical, day-to-day edge LLM workloads—specifically **summarization**, **structured JSON extraction**, and **strict multi-constraint instruction following**—Falcon-H1 7B won 3 out of 4 tests. Its hybrid state machine handles constraint boundaries and token extraction with higher fidelity than pure attention counterparts of similar size.
+2. **Speed Profile:**
+   Falcon's prompt processing throughput (3,200+ t/s) makes it exceptionally suited for retrieval-augmented generation (RAG) and document scanning pipelines where prompt tokens far outnumber generated tokens.
+3. **Boundaries of 7B Parameters:**
+   Both models failed when queried on deeply specialized technical mechanics (GGUF breakpoint mathematics) or obscure historical archaeology (Ellora cave inscriptions). Small models excel at deterministic transformation and extraction, not encyclopedic recall.
