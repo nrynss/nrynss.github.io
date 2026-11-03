@@ -1,0 +1,132 @@
+---
+// src/pages/tags/[tag].astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const publishedPosts = allPosts.filter(post => !post.data.draft);
+
+  // Collect unique tags across all published posts
+  const uniqueTags = [...new Set(publishedPosts.flatMap(post => post.data.tags || []))];
+
+  return uniqueTags.map(tag => {
+    const taggedPosts = publishedPosts
+      .filter(post => post.data.tags && post.data.tags.includes(tag))
+      .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+    return {
+      params: { tag },
+      props: { tag, posts: taggedPosts },
+    };
+  });
+}
+
+const { tag, posts } = Astro.props;
+
+function getSnippet(body: string, maxLen = 180) {
+  if (!body) return "";
+  let lines = body.split('\n');
+  lines = lines.filter(line => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('import ') || trimmed.startsWith('export ')) return false;
+    if (trimmed.startsWith('---') || trimmed.startsWith('- ') || trimmed.startsWith('* ') || trimmed.startsWith('#')) return false;
+    if (trimmed.startsWith('<div') || trimmed.startsWith('</div')) return false;
+    return trimmed.length > 0;
+  });
+  
+  let cleanText = lines.join(' ');
+  cleanText = cleanText.replace(/<[^>]+>/g, '');
+  cleanText = cleanText.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  cleanText = cleanText.replace(/[*_`~]/g, '');
+  cleanText = cleanText.replace(/\s+/g, ' ').trim();
+  
+  if (cleanText.length > maxLen) {
+    return cleanText.slice(0, maxLen).trim() + "...";
+  }
+  return cleanText;
+}
+---
+
+<BaseLayout title={`#${tag}`} description={`Articles tagged with #${tag}`}>
+  <div class="post-single">
+    <header class="post-header">
+      <h1 class="post-title">#{tag}</h1>
+      <div class="post-description">
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged with #{tag} &middot; <a href="/tags/" class="all-tags-link">view all tags</a>
+      </div>
+    </header>
+
+    <div class="post-content">
+      <div class="posts-list">
+        {posts.map((post) => {
+          const date = new Date(post.data.date);
+          const formattedDate = date.toLocaleDateString('en-US', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+          
+          return (
+            <article class="post-item">
+              <header class="post-item-header">
+                <h2 class="post-item-title">
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                </h2>
+                <div class="post-item-meta">
+                  <time datetime={date.toISOString()}>{formattedDate}</time>
+                </div>
+              </header>
+              <p class="post-item-description">
+                {post.data.description || getSnippet(post.body)}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .all-tags-link {
+    color: var(--accent-primary, #047857);
+    text-decoration: underline;
+  }
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  .post-item {
+    border-bottom: 1px solid var(--border-color, #eee);
+    padding-bottom: 2rem;
+  }
+  .post-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .post-item-title {
+    margin: 0 0 0.5rem 0 !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .post-item-title a {
+    color: var(--accent-primary, #047857);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .post-item-title a:hover {
+    text-decoration: underline;
+  }
+  .post-item-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted, #666);
+    margin-bottom: 0.75rem;
+  }
+  .post-item-description {
+    color: var(--text-secondary, #444);
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>

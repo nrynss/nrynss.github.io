@@ -40,7 +40,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
         <ul class="post-tags">
           {tags.map((tag) => (
             <li>
-              <a href={`/tags/${tag}/`}>{tag}</a>
+              <a href={`/tags/${tag}/`}>#{tag}</a>
             </li>
           ))}
         </ul>
@@ -58,6 +58,35 @@ const formattedDate = date.toLocaleDateString('en-US', {
 </BaseLayout>
 
 <style is:global>
+  .post-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .post-tags li a {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.85rem;
+    border-radius: 9999px;
+    background: var(--bg-callout, #f3f4f6);
+    color: var(--text-secondary, #374151);
+    border: 1px solid var(--border-color, #e5e7eb);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .post-tags li a:hover {
+    color: var(--accent-primary, #047857);
+    border-color: var(--accent-primary, #047857);
+  }
+
   /* Ensure the comments-section uses the exact custom classes from custom.css */
   .comments-section {
     margin-top: 3rem;
