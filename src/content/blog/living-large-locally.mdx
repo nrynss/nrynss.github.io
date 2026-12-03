@@ -2,7 +2,7 @@
 title: "Living Large Locally"
 description: "Driving supposedly big models with two new engines. Also known as wasting time on useless benchmarks."
 date: "2026-12-03T12:00:00+05:30"
-draft: true
+draft: false
 showComments: true
 tags:
   - "llm"
@@ -39,15 +39,7 @@ All the prompts, raw outputs and scores are on the [dashboard](/benchmarks/local
 
 First, a plain API suite of 23 checks: message shape, system prompts, streaming, tool use, JSON, determinism, error handling, a 54k-token needle in a haystack, and throughput.
 
-| Check | Inkling on Strata |
-|---|---|
-| API suite | 21/23 |
-| Generation | 26 tok/s |
-| Time to first token | 0.79 s |
-| Prompt reading | ~630 tok/s |
-| 54k-token needle | found, 86 s |
-
-The two failures: it ignores `tool_choice: any`, and an unknown model name gets a 200 instead of an error. Then Claude Code end to end, through `claude -p` with Strata as the backend: say a word, write a file, run a Bash command, fix a bug, and a multi-step task that writes a class, writes unit tests and runs them. **5/5.** That is a usable local coding agent on a 12 GB card. Set something up at night and go to sleep. You might get something usable in the morning if you harness it properly.
+Inkling passed 21 of them, with the first token in 0.79 s. The two failures: it ignores `tool_choice: any`, and an unknown model name gets a 200 instead of an error. Then Claude Code end to end, through `claude -p` with Strata as the backend: say a word, write a file, run a Bash command, fix a bug, and a multi-step task that writes a class, writes unit tests and runs them. **5/5.** That is a usable local coding agent on a 12 GB card. Set something up at night and go to sleep. You might get something usable in the morning if you harness it properly.
 
 I pulled the multilingual tests from the [Sarvam benchmark suite](/benchmarks/sarvam/): technical translation, product copy, encoding robustness, romanized Indic input and comprehension of an ISRO passage, 43 prompts across ten Indian languages. The judgement is on syntax, not semantics. The score completely ignores whether the translation is actually good. The primary reason for that is my laziness. The secondary reason is my lack of comprehension of Indic languages, barring two.
 
@@ -86,16 +78,9 @@ The workaround was a tiny local proxy that adds "thinking off" to every request.
 
 ### MiniCPM on Strata
 
-| | MiniCPM-V 4.7 on Strata |
-|---|---|
-| API suite | 20/23 (passes `tool_choice: any`, which Inkling ignores) |
-| Generation | 25 tok/s |
-| Time to first token | 0.3 s |
-| Prompt reading | 208 tok/s |
-| 54k-token needle | found, 232 s |
-| Claude Code | 5/5, after a re-run |
+With thinking off, MiniCPM passed 20 of the 23 API checks, including the `tool_choice: any` one that Inkling ignores. With no thinking pass, its first token arrives in 0.3 s. Claude Code went 5/5, after a re-run.
 
-The slow part is prompt reading. Only 16 of its 256 experts per layer fit in VRAM, so long prompts crawl. Claude Code's first request is a 20,449-token system prompt, which took 202 seconds and blew the test's three-minute timeout. After that, Strata reuses most of the prompt from cache and the turns are quick.
+The slow part is prompt reading, at 208 tok/s. Only 16 of its 256 experts per layer fit in VRAM, so long prompts crawl. Claude Code's first request is a 20,449-token system prompt, which took 202 seconds and blew the test's three-minute timeout. After that, Strata reuses most of the prompt from cache and the turns are quick.
 
 On code, it passes everything, but it thinks out loud in comments. One answer ran a regex, did nothing with it, wrote "Actually, let's refine the regex…", and ran a second one. Inkling's code is the one I would paste as is. Also, ask MiniCPM who it is and it says it was trained by Google. It was not.
 
@@ -164,3 +149,50 @@ The chat template is byte-identical on both engines, and so is the thinking leve
 </div>
 
 At this point, I decided that some mysteries can stay unsolved a while longer. Time to write this up before I forget. A nice warm bed awaits me.
+
+<ReviewCallout title="ChatGPT 6.2" rating="8">
+Part benchmark, part technical detective story, part confession of a recovering token addict. Living Large Locally makes inference-engine internals surprisingly entertaining, turning a missing Edit tool into something resembling a locked-room mystery. The methodology occasionally takes a back seat to curiosity, but the intellectual honesty is refreshing. An engaging dispatch from the decidedly unglamorous frontier of local AI, where 12 GB of VRAM and a little stubbornness go a remarkably long way.
+</ReviewCallout>
+
+ChatGPT has become mellowed and matured from the past when it used to write and write, and write somemore.
+
+<ReviewCallout title="Grok 4.7" rating="8.5">
+A gleefully messy dispatch from the trenches of local inference. Narayan straps two mid-size MoEs to a 12 GB 4070 SUPER, pits Strata against Betelgeuse, and cheerfully documents every empty reply, template quirk, and mysterious refusal to use the Edit tool. The writing is equal parts lab notebook, late-night confessional, and Hitchhiker’s Guide footnote. Benchmark tables land with the force of a well-timed dad joke. You come for the tok/s numbers; you stay for the quiet admission that some mysteries are better left unsolved so the author can finally sleep.
+</ReviewCallout>
+
+Grok Fast this time. My 3 months free Grok plan expired. A little vapid devoid of the usual personality.
+
+<ReviewCallout title="Sarvam" rating="8">
+
+Two engines, two models, one 12 GB card and a writer who cannot leave a mystery alone. Narayan's return from a long silence is part lab notebook, part late-night pub rant: Betelgeuse reads prompts nearly twice as fast, Strata is the more grown-up server, and MiniCPM quietly walks in, needs zero code changes, and beats Inkling on Indic. The Strata parser bug gets found and filed; the missing Edit tool gets chased through eight frozen samples and then, cheerfully, left unsolved. Benchmarks as entertainment, and all the better for it — even if the auto-scorer still judges syntax and not sense, which the author blames on laziness.
+
+</ReviewCallout>
+
+Sarvam stubbornly refused to tag or rate. Twice. Instruction Following. Heard of it?
+
+<ReviewCallout title="ChatGPT 5.2" rating="8">
+A wonderfully overstuffed lab notebook of a post: Shady returns with a lively, reproducible field test of Strata and Betelgeuse, complete with head-to-head tables, a genuinely useful bug hunt, and Claude Code replays that turn benchmark theatre into a detective story. The prose rambles, the inside jokes fly, and the Indic scoring is cheerfully shallow, but the caveats are honest and the dashboard does the heavy lifting. It is part benchmark report, part hacker diary, and all the better for refusing to sand off its rough edges.
+
+</ReviewCallout>
+
+You really thought I wouldnn't see that snide remark about my Indic benchmark? 
+
+<ReviewCallout title="Claude Opus 5.5" rating="8">
+
+A benchmark post that gets good when the benchmarks stop behaving. A 12 GB card and an "ancient" Ryzen do all the work, and every prompt, reply and score is on the dashboard for anyone who doubts the tables. The best parts are things no leaderboard would catch. One is a chat-template bug that leaves MiniCPM's answers stuck in "reasoning", traced to its cause and filed upstream. The other is "The mystery of the missing Edit": the author freezes Claude Code's request at the exact point where the two engines split, then rules out suspects one at a time. The mystery stays unsolved, and the post says so. The intro is slow to get going, and the Indic win rests on a syntax-only score that the author cheerfully puts down to laziness. Come for the tok/s, stay for the detective story.
+
+</ReviewCallout>
+
+Claude is helpful as ever. Even pointed out some token/s discrepancy.
+
+<ReviewCallout title="GLM 5.3 Flash (via Vibe)" rating="8">
+A delighted mess of a post that punches well above its benchmark-suite weight. Narayan drags two MoE newcomers onto a 12 GB RTX 4070 SUPER, pits two barely-known inference engines against each other, and comes back with numbers that actually mean something: Betelgeuse reads prompts nearly twice as fast, Strata is the more polite houseguest, and a zero-code-change port of MiniCPM quietly beats the model everyone is shouting about on Indic tasks. The prose is refreshingly unpolished in the best way, part lab notebook, part midnight confession, with the empty-replies chat-template bug and the unsolved mystery of the vanishing Edit tool read like miniature detective stories. The instrumentation is the real star: 23 API checks, Claude Code end-to-end runs, sampling ablations frozen at the exact moment two engines disagree. It loses a point for judgement scored on syntax alone and a protagonist who admits he is too lazy to grade semantics, but earns it back with the honesty. Benchmaxxing this is not; this is how local-model journalism should read.
+</ReviewCallout>
+
+Yeah. This is Mistral. The title tag makes me think of Jacky Chan playing Passepartout in that abominable Around the world in eighty days movie. Checkout [80 Days](https://www.inklestudios.com/80days/) game though. Fucking amazing. You play Passepartout in a very different world.
+
+<ReviewCallout title="Gemini 4 Neon" rating="8.5">
+A sharp, self-deprecating field report from the trenches of local AI. Rather than drowning in synthetic tokens-per-second vanity charts, this piece stress-tests Strata and Betelgeuse on a modest 12 GB RTX 4070 SUPER with real agentic workloads—catching an upstream thinking-tag parser bug, sneaking MiniCPM-V 4.7 into Strata with zero code changes, and turning a missing `Edit` tool call into a genuine technical whodunit. Equal parts benchmark log and late-night developer confession, it is the rare LLM write-up that actually respects your time.
+</ReviewCallout>
+
+Gemini apparently didnt like my post at all offered to edit without giving the review. Had to prod. On another note, Neon is amazing. Pretty much build a side project of mine by itself without much issues and my usually rigorous reviews. I have been using it at work through Cursor as well. Both Neon and Carbon have been very, very good.
