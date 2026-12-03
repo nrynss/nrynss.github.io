@@ -15,6 +15,8 @@ tags:
   - "claude-code"
 ---
 
+import BenchmarkDashboard from '../../components/interactive/BenchmarkDashboard.svelte';
+
 <Notice title="TL;DR">
 
 I ran two local MoE models, Inkling 2 Mini and MiniCPM-V 4.7, on two new inference engines, [Strata](https://github.com/Niko1221/Strata) and [Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse). Betelgeuse reads prompts nearly twice as fast. Strata is the more complete server. The machine is the same as before: an RTX 4070 SUPER with 12 GB of VRAM and an ancient Ryzen 3600. I managed to slide MiniCPM into Strata with zero code changes, and it beat Inkling on my Indic tests. All with the help of our comrade Claude, who is basking in the Wall Street glory. Every result is on the [dashboard](/benchmarks/local-engines/).
@@ -57,6 +59,12 @@ I pulled the multilingual tests from the [Sarvam benchmark suite](/benchmarks/sa
 | Inkling 2 Mini SQ-10 (Strata) | 31/43 | 4/4 |
 
 Inkling is solid on code and weak on Indic. The Rust code it wrote was quite nice. Its romanized Telugu wandered into Kannada.
+
+Here is the language-by-language breakdown for the two models on Strata. Switch to the explorer to read the actual replies.
+
+<div data-pagefind-ignore>
+  <BenchmarkDashboard suiteSlug="local-engines" compact initialTab="heatmap" onlyRuns={["inkling-strata", "minicpm-strata"]} client:visible />
+</div>
 
 ## MiniCPM
 
@@ -118,6 +126,12 @@ With everything else closed, both models on both engines:
 
 Betelgeuse is faster everywhere that matters, and prompt reading is where it shines. Inkling reads Claude Code's prompt in about 20 seconds. That prompt is about 24k tokens in Inkling's tokenizer; MiniCPM's tokenizer counts the same prompt as 20,449. The lower API scores are mostly llama.cpp's Anthropic API gaps. Stop sequences and forced tool calls are ignored, and a malformed request gets a 200 or 500 instead of a 4xx.
 
+Every check, pass or fail, for all four combinations. Filter by category, or open the explorer to see what each engine actually sent back.
+
+<div data-pagefind-ignore>
+  <BenchmarkDashboard suiteSlug="local-engines" compact initialTab="matrix" client:visible />
+</div>
+
 One caveat cuts the other way. Betelgeuse never reused a prompt across fresh Claude Code sessions. Strata reads slower but reuses most of the system prompt after the first session. Short tasks favour Betelgeuse; long sessions narrow the gap.
 
 ## The mystery of the missing Edit
@@ -143,6 +157,10 @@ To find out why, I froze Claude Code's real request at the exact moment the two 
 | Betelgeuse with full dense attention | 0 of 8 |
 | Betelgeuse with sparse attention off | 0 of 8 |
 
-The chat template is byte-identical on both engines, and so is the thinking level. Sampling nudges it a little. My prime suspect was Betelgeuse's attention shortcuts: a compressed attention cache plus sparse attention, which could plausibly blur the tool list at the start of a 24k-token prompt. Turning both off changed nothing. The next step would be to compare the exact tokens each server renders from the same request, and then the weights themselves. Strata runs its own SQ-10 pack of Inkling, while Betelgeuse runs the original checkpoint, so "same model" comes with an asterisk. Every sample is on the [dashboard](/benchmarks/local-engines/) under "Edit investigation".
+The chat template is byte-identical on both engines, and so is the thinking level. Sampling nudges it a little. My prime suspect was Betelgeuse's attention shortcuts: a compressed attention cache plus sparse attention, which could plausibly blur the tool list at the start of a 24k-token prompt. Turning both off changed nothing. The next step would be to compare the exact tokens each server renders from the same request, and then the weights themselves. Strata runs its own SQ-10 pack of Inkling, while Betelgeuse runs the original checkpoint, so "same model" comes with an asterisk. Every sample is below. Pick the replay test to see the tool Inkling reached for in each of the eight tries.
+
+<div data-pagefind-ignore>
+  <BenchmarkDashboard suiteSlug="local-engines" compact initialTab="explorer" initialCategory="Edit investigation" onlyRuns={["inkling-strata", "inkling-betelgeuse"]} client:visible />
+</div>
 
 At this point, I decided that some mysteries can stay unsolved a while longer. Time to write this up before I forget. A nice warm bed awaits me.

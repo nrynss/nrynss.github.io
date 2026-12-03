@@ -29,11 +29,12 @@
     metrics: MetricRow[];
     categories: string[];
     suiteSlug: string;
+    initialCategory?: string;
   }
 
-  let { runs, metrics, categories, suiteSlug }: Props = $props();
+  let { runs, metrics, categories, suiteSlug, initialCategory }: Props = $props();
 
-  let activeCategory = $state('all');
+  let activeCategory = $state(initialCategory ?? 'all');
   let selectedTestId = $state(1);
   let isLoading = $state(false);
   let errorMsg = $state('');
@@ -90,7 +91,8 @@
 
   // Whenever the test or category changes, fetch detailed data if not cached
   $effect(() => {
-    if (selectedTestId) {
+    // Only ids present in the data (the default of 1 does not exist in every suite)
+    if (selectedTestId && testOptions.some(o => o.id === selectedTestId)) {
       loadTestDetails(selectedTestId);
     }
   });

@@ -46,13 +46,19 @@
 
   interface Props {
     suiteSlug: string;
+    // Embedding in a post: compact hides the totals and findings; initialTab / initialCategory pick the opening view.
+    compact?: boolean;
+    initialTab?: 'explorer' | 'matrix' | 'heatmap' | 'speed';
+    initialCategory?: string;
+    // Show only these run ids (e.g. the runs that have data for the embedded view)
+    onlyRuns?: string[];
   }
 
-  let { suiteSlug }: Props = $props();
+  let { suiteSlug, compact = false, initialTab = 'explorer', initialCategory, onlyRuns }: Props = $props();
 
   let manifest = $state<Manifest | null>(null);
   let metrics = $state<MetricRow[]>([]);
-  let activeTab = $state('explorer');
+  let activeTab = $state(initialTab);
   let isLoading = $state(true);
   let errorMsg = $state('');
 
@@ -63,14 +69,17 @@
       if (!manifestRes.ok) {
         throw new Error('Failed to load benchmark manifest settings.');
       }
-      manifest = await manifestRes.json();
+      const m = await manifestRes.json();
+      if (onlyRuns?.length) m.runs = m.runs.filter((r: Run) => onlyRuns.includes(r.id));
+      manifest = m;
 
       // 2. Fetch metrics
       const metricsRes = await fetch(`/data/benchmarks/${suiteSlug}/metrics.json`);
       if (!metricsRes.ok) {
         throw new Error('Failed to load benchmark metrics.');
       }
-      metrics = await metricsRes.json();
+      const rows: MetricRow[] = await metricsRes.json();
+      metrics = onlyRuns?.length ? rows.filter(r => onlyRuns.includes(r.runId)) : rows;
     } catch (e: any) {
       errorMsg = e.message || 'An error occurred while loading dashboard data.';
     } finally {
@@ -146,6 +155,7 @@
       <p>{errorMsg}</p>
     </div>
   {:else if manifest}
+    {#if !compact}
     <!-- Aggregate Totals Strip -->
     <div class="totals-grid">
       <div class="total-card">
@@ -181,8 +191,10 @@
       {/each}
     </div>
 
+    {/if}
+
     <!-- Key Findings Callouts -->
-    {#if manifest.findings && manifest.findings.length > 0}
+    {#if !compact && manifest.findings && manifest.findings.length > 0}
       <div class="findings-section">
         <h3>Key Findings & Observations</h3>
         <div class="findings-grid">
@@ -255,6 +267,7 @@
           runs={manifest.runs} 
           {metrics} 
           categories={manifest.categories} 
+          {initialCategory}
         />
       {:else if activeTab === 'heatmap'}
         <BenchLangHeatmap 
@@ -267,6 +280,7 @@
           {metrics} 
           categories={manifest.categories} 
           {suiteSlug} 
+          {initialCategory}
         />
       {/if}
     </div>

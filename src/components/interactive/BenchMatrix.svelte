@@ -26,11 +26,12 @@
     runs: Run[];
     metrics: MetricRow[];
     categories: string[];
+    initialCategory?: string;
   }
 
-  let { runs, metrics, categories }: Props = $props();
+  let { runs, metrics, categories, initialCategory }: Props = $props();
 
-  let selectedCategory = $state('all');
+  let selectedCategory = $state(initialCategory ?? 'all');
 
   // Filter and group tests
   let testRows = $derived.by(() => {
