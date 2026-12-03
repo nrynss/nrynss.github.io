@@ -1,0 +1,20 @@
+{
+  "testId": 107,
+  "testName": "streaming events",
+  "category": "API: Basics",
+  "prompt": "Streams \"Write one short sentence about the sea.\" Checks the SSE event order and time to first token.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"ttft_s\": 0.79,\n  \"total_s\": 4.68,\n  \"event_sequence\": [\n    \"message_start\",\n    \"content_block_start\",\n    \"content_block_delta\",\n    \"content_block_stop\",\n    \"content_block_start\",\n    \"content_block_delta\",\n    \"content_block_stop\",\n    \"message_delta\",\n    \"message_stop\"\n  ],\n  \"text\": \"The sea moves like a restless blue rhythm, weaving calm and danger into one endless breath.\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"ttft_s\": 0.65,\n  \"total_s\": 4.1,\n  \"event_sequence\": [\n    \"message_start\",\n    \"content_block_start\",\n    \"content_block_delta\",\n    \"content_block_start\",\n    \"content_block_delta\",\n    \"content_block_stop\",\n    \"message_delta\",\n    \"message_stop\"\n  ],\n  \"text\": \"The sea stretches endlessly, its restless surface reflecting the sky and carrying both calm and storm.\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"ttft_s\": 0.3,\n  \"total_s\": 0.68,\n  \"event_sequence\": [\n    \"message_start\",\n    \"content_block_start\",\n    \"content_block_delta\",\n    \"content_block_stop\",\n    \"message_delta\",\n    \"message_stop\"\n  ],\n  \"text\": \"The sea stretches endlessly, whispering ancient secrets to the shore.\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"ttft_s\": 0.26,\n  \"total_s\": 0.62,\n  \"event_sequence\": [\n    \"message_start\",\n    \"content_block_start\",\n    \"content_block_delta\",\n    \"content_block_stop\",\n    \"message_delta\",\n    \"message_stop\"\n  ],\n  \"text\": \"The sea stretches endlessly, whispering secrets to the shore.\"\n}"
+    }
+  }
+}

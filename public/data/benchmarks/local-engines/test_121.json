@@ -1,0 +1,20 @@
+{
+  "testId": 121,
+  "testName": "long context needle",
+  "category": "API: Long context & speed",
+  "prompt": "About 54k tokens of filler with \"the secret vault code is 58213\" at 37% depth. \"What is the secret vault code?\"",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"input_tokens\": 54027,\n  \"latency_s\": 85.7,\n  \"text\": \"58213\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"input_tokens\": 54027,\n  \"latency_s\": 70.3,\n  \"text\": \"58213\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "Note: Timed out at the suite's 300 s limit. Re-run with a longer timeout: found 58213 in 232 s (prompt reading ~208 tok/s).\n\nERROR: TimeoutError: timed out"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"input_tokens\": 48026,\n  \"latency_s\": 55.9,\n  \"text\": \"58213\"\n}"
+    }
+  }
+}

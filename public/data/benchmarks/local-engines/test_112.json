@@ -1,0 +1,20 @@
+{
+  "testId": 112,
+  "testName": "parallel tool calls",
+  "category": "API: Tool use",
+  "prompt": "\"Get the weather for Paris and for Tokyo. Call the tool for both cities at once.\" Expects two calls.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"cities\": [\n    \"paris\",\n    \"tokyo\"\n  ]\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"cities\": [\n    \"paris\",\n    \"tokyo\"\n  ]\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"cities\": [\n    \"paris\",\n    \"tokyo\"\n  ]\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"cities\": [\n    \"paris\",\n    \"tokyo\"\n  ]\n}"
+    }
+  }
+}

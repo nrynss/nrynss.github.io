@@ -1,0 +1,20 @@
+{
+  "testId": 120,
+  "testName": "code generation exec",
+  "category": "API: Capabilities",
+  "prompt": "Write is_palindrome(s) ignoring case and non-alphanumerics. The code is executed against 4 cases.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"cases_passed\": 4\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"cases_passed\": 4\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"cases_passed\": 4\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"cases_passed\": 4\n}"
+    }
+  }
+}

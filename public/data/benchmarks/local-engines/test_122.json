@@ -1,0 +1,20 @@
+{
+  "testId": 122,
+  "testName": "context overflow error",
+  "category": "API: Errors",
+  "prompt": "\"word \" x 80,000, past the 64k context. Expects a 4xx, not a crash.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"status\": 400,\n  \"body\": \"{\\\"type\\\": \\\"error\\\", \\\"error\\\": {\\\"type\\\": \\\"invalid_request_error\\\", \\\"message\\\": \\\"prompt is too long: 80016 tokens > 65527 maximum; request exceeds the context window: prompt (80016 tokens) leaves no room to answer in the context (65536); requests are never truncated\\\"}, \\\"request_id\\\": \\\"req_a4294ca372af\\\"}\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"status\": 400,\n  \"body\": \"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"prompt exceeds the direct checkpoint context\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":80016,\\\"n_ctx\\\":65536}}\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"status\": 400,\n  \"body\": \"{\\\"type\\\": \\\"error\\\", \\\"error\\\": {\\\"type\\\": \\\"invalid_request_error\\\", \\\"message\\\": \\\"prompt is too long: 80012 tokens > 65527 maximum; request exceeds the context window: prompt (80012 tokens) leaves no room to answer in the context (65536); requests are never truncated\\\"}, \\\"request_id\\\": \\\"req_0997af335082\\\"}\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"status\": 400,\n  \"body\": \"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (80012 tokens) exceeds the available context size (65536 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":80012,\\\"n_ctx\\\":65536}}\"\n}"
+    }
+  }
+}

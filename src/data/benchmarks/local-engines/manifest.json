@@ -1,0 +1,106 @@
+{
+  "runs": [
+    {
+      "id": "inkling-strata",
+      "label": "Inkling 2 Mini SQ-10 on Strata",
+      "shortLabel": "Inkling · Strata",
+      "color": "#3b82f6",
+      "tags": [
+        "local",
+        "strata"
+      ]
+    },
+    {
+      "id": "inkling-betelgeuse",
+      "label": "Inkling 2 Mini (NVFP4/MXFP8) on Betelgeuse",
+      "shortLabel": "Inkling · Betelgeuse",
+      "color": "#ef4444",
+      "tags": [
+        "local",
+        "betelgeuse"
+      ]
+    },
+    {
+      "id": "minicpm-strata",
+      "label": "MiniCPM-V 4.7 Q4_K_M on Strata",
+      "shortLabel": "MiniCPM · Strata",
+      "color": "#10b981",
+      "tags": [
+        "local",
+        "strata"
+      ]
+    },
+    {
+      "id": "minicpm-betelgeuse",
+      "label": "MiniCPM-V 4.7 Q4_K_M on Betelgeuse",
+      "shortLabel": "MiniCPM · Betelgeuse",
+      "color": "#f59e0b",
+      "tags": [
+        "local",
+        "betelgeuse"
+      ]
+    }
+  ],
+  "categories": [
+    "API: Basics",
+    "API: Tool use",
+    "API: Errors",
+    "API: Capabilities",
+    "API: Long context & speed",
+    "Claude Code",
+    "Edit investigation",
+    "Multilingual",
+    "Code"
+  ],
+  "multilingualTests": [
+    401,
+    402,
+    421,
+    425,
+    426
+  ],
+  "summaryCards": [
+    {
+      "runId": "inkling-strata",
+      "value": "21/23",
+      "label": "API suite · Claude Code 5/5 — Inkling · Strata"
+    },
+    {
+      "runId": "inkling-betelgeuse",
+      "value": "16/23",
+      "label": "API suite · Claude Code 4/5 — Inkling · Betelgeuse"
+    },
+    {
+      "runId": "minicpm-strata",
+      "value": "20/23",
+      "label": "API suite · Claude Code 5/5 — MiniCPM · Strata"
+    },
+    {
+      "runId": "minicpm-betelgeuse",
+      "value": "18/23",
+      "label": "API suite · Claude Code 5/5 — MiniCPM · Betelgeuse"
+    }
+  ],
+  "findings": [
+    {
+      "emoji": "⚡",
+      "title": "Betelgeuse reads prompts much faster",
+      "body": "Inkling: ~630 tok/s on Strata vs 900–1,190 on Betelgeuse. MiniCPM: 208 vs 445–863. The 54k needle drops from 86 s to 70 s (Inkling) and from 232 s to 56 s (MiniCPM)."
+    },
+    {
+      "emoji": "🧰",
+      "title": "Strata is the more complete Anthropic API",
+      "body": "Betelgeuse (llama.cpp underneath) ignores stop sequences and forced tool choice, and answers malformed or unknown-model requests with 200/500 instead of a 4xx."
+    },
+    {
+      "emoji": "✏️",
+      "title": "Inkling never picks Edit on Betelgeuse",
+      "body": "Same request, same template. Strata picks Edit 4/8 at the fork; Betelgeuse 0/8 under every variant tried, including Strata's sampling and dense attention. Untested so far: the rendered tokens, and the weights (Strata's SQ-10 pack vs the original checkpoint)."
+    },
+    {
+      "emoji": "🌐",
+      "title": "MiniCPM wins the Indic script checks",
+      "body": "Auto-scored multilingual suite (script and language only, not translation quality): MiniCPM 35/43, Inkling 31/43. Both pass all four programming tasks."
+    }
+  ]
+}

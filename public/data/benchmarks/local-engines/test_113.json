@@ -1,0 +1,20 @@
+{
+  "testId": 113,
+  "testName": "json output",
+  "category": "API: Basics",
+  "prompt": "Return only a JSON object with \"name\" and \"primes\" (the first 5 primes).",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"raw\": \"{\\\"name\\\":\\\"primes\\\",\\\"primes\\\":[2,3,5,7,11]}\",\n  \"had_code_fence\": false\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"raw\": \"{\\\"name\\\":\\\"primes\\\",\\\"primes\\\":[2,3,5,7,11]}\",\n  \"had_code_fence\": false\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"raw\": \"{\\n  \\\"name\\\": \\\"Example\\\",\\n  \\\"primes\\\": [2, 3, 5, 7, 11]\\n}\",\n  \"had_code_fence\": false\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"raw\": \"{\\n  \\\"name\\\": \\\"Prime Number Generator\\\",\\n  \\\"primes\\\": [2, 3, 5, 7, 11]\\n}\",\n  \"had_code_fence\": false\n}"
+    }
+  }
+}

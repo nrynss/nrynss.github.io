@@ -1,0 +1,20 @@
+{
+  "testId": 123,
+  "testName": "throughput",
+  "category": "API: Long context & speed",
+  "prompt": "\"Write a 400-word story about a lighthouse keeper.\" temperature 0.7, max_tokens 1500. Output tokens per second.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"output_tokens\": 590,\n  \"seconds\": 22.65,\n  \"tokens_per_s\": 26.1\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"output_tokens\": 1500,\n  \"seconds\": 52.03,\n  \"tokens_per_s\": 28.8\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"output_tokens\": 648,\n  \"seconds\": 25.91,\n  \"tokens_per_s\": 25\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"output_tokens\": 612,\n  \"seconds\": 16.62,\n  \"tokens_per_s\": 36.8\n}"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "testId": 101,
+  "testName": "models endpoint",
+  "category": "API: Basics",
+  "prompt": "GET /v1/models lists the served model id.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"ids\": [\n    \"inkling-2-mini-sq-10\"\n  ],\n  \"context_length\": 65536,\n  \"status\": {\n    \"value\": \"loaded\"\n  }\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "FAIL: inkling-2-mini not in ['~/.local/share/betelgeuse/models/inkling-2-mini']"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"ids\": [\n    \"qwen3.6-35b-a3b-custom-minicpm-v-4-7\"\n  ],\n  \"context_length\": 65536,\n  \"status\": {\n    \"value\": \"loaded\"\n  }\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"ids\": [\n    \"minicpm-v-4.7\"\n  ],\n  \"context_length\": null,\n  \"status\": null\n}"
+    }
+  }
+}

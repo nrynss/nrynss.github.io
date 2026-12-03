@@ -229,6 +229,17 @@
     "stack": ["Svelte", "Astro", "LLM", "llama.cpp", "Modal"]
   },
   {
+    "id": "local-engines-benchmarks",
+    "order": 28,
+    "title": "Local Engines Benchmarks",
+    "description": "An interactive dashboard comparing Inkling 2 Mini and MiniCPM-V 4.7 on the Strata and Betelgeuse inference engines on a 12 GB GPU: Anthropic API checks, Claude Code end to end, an Edit-tool investigation, and Indic and programming tests.",
+    "blog": "/blog/living-large-locally/",
+    "demo": "https://nryn.dev/benchmarks/local-engines/",
+    "status": "active",
+    "featured": false,
+    "stack": ["Svelte", "Astro", "LLM", "Strata", "Betelgeuse", "Claude Code"]
+  },
+  {
     "id": "rustydocs",
     "order": 22,
     "title": "Rustydocs",

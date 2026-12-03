@@ -25,6 +25,8 @@
     categories: string[];
     findings: Finding[];
     multilingualTests?: number[];
+    // Optional per-run headline cards; replaces the computed speed / pass-rate cards when present.
+    summaryCards?: Array<{ runId: string; value: string; label: string }>;
   }
 
   interface MetricRow {
@@ -80,7 +82,7 @@
   let runsCount = $derived(manifest?.runs?.length || 0);
   let categoriesCount = $derived(manifest?.categories?.length || 0);
   let totalTests = $derived(
-    metrics.length > 0 ? Math.max(...metrics.map(m => m.testId)) : 0
+    new Set(metrics.map(m => m.testId)).size
   );
 
   let hasSpeedData = $derived(metrics.some(m => m.tPerS > 0));
@@ -159,8 +161,12 @@
         <span class="lbl">Models/Runs Compared</span>
       </div>
       {#each manifest.runs as run}
+        {@const card = manifest.summaryCards?.find(c => c.runId === run.id)}
         <div class="total-card run-speed-card" style="border-bottom: 3px solid {run.color}">
-          {#if hasSpeedData}
+          {#if card}
+            <span class="num" style="color: {run.color}">{card.value}</span>
+            <span class="lbl">{card.label}</span>
+          {:else if hasSpeedData}
             <span class="num" style="color: {run.color}">
               {runAvgSpeeds[run.id]?.avg || 0}
             </span>

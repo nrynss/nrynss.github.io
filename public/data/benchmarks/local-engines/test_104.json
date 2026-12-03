@@ -1,0 +1,20 @@
+{
+  "testId": 104,
+  "testName": "multi turn memory",
+  "category": "API: Basics",
+  "prompt": "User: \"My favourite number is 7243.\" Assistant: \"Noted.\" User: \"What is my favourite number plus 1?\" Expects 7244.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"7244\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"text\": \"7244\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"text\": \"7244\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"text\": \"7244\"\n}"
+    }
+  }
+}

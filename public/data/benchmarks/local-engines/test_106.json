@@ -1,0 +1,20 @@
+{
+  "testId": 106,
+  "testName": "stop sequences",
+  "category": "API: Basics",
+  "prompt": "\"Print the letters A through J, one per line\" with stop_sequences [\"F\"]. Expects stop_reason stop_sequence and nothing past F.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"A\\nB\\nC\\nD\\nE\\n\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "FAIL: stop_reason=end_turn text=''"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"text\": \"A\\nB\\nC\\nD\\nE\\n\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "FAIL: stop_reason=end_turn text='A\\nB\\nC\\nD\\nE\\n'"
+    }
+  }
+}

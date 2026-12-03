@@ -1,0 +1,20 @@
+{
+  "testId": 111,
+  "testName": "tool choice none or any",
+  "category": "API: Tool use",
+  "prompt": "\"Tell me a joke.\" with tool_choice {type: any}. Expects some tool call.",
+  "runs": {
+    "inkling-strata": {
+      "content": "FAIL: tool_choice any produced no tool_use: [{'type': 'thinking', 'thinking': 'The user asks for a joke. No need for tools. Provide a light joke, maybe two. Keep concise.', 'signature': ''}, {'type': 'text', 'text': 'Here’s a short one:\\n\\nA coffee shop gets a regular who orders “black, no sugar, no milk, no syrup.” The barista asks, “Do you just want coffee?” The regular replies, “Yes—and some peace.”\\n\\nWant another, a longer one, or something with a funnier twist?'}]"
+    },
+    "inkling-betelgeuse": {
+      "content": "FAIL: tool_choice any produced no tool_use: [{'type': 'thinking', 'thinking': 'The user asks \"Tell me a joke.\" Need answer. We have tools: get_weather, calculator. Not relevant. Need maybe joke. We can just tell a joke. Need ensure no unsupported claims. Could give a light joke. Maybe mention weather? No. We can use calculator? Not needed. Need final only after tool. We can answer directly. Need be careful: The instruction says tell me a joke. We can provide one. No need to use weather or calculator. Need final concise.\\n\\nPotential joke: \"Why don’t scientists trust atoms? Because they make up everything.\" That\\'s a classic pun. Good.\\n\\nNeed maybe include a second? Keep concise. Ensure no hidden CoT. Final only joke.', 'signature': ''}, {'type': 'text', 'text': 'Why don’t scientists trust atoms? Because they make up everything.'}]"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"tool\": \"calculator\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"tool\": \"get_weather\"\n}"
+    }
+  }
+}

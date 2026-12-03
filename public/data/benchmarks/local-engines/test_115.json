@@ -1,0 +1,20 @@
+{
+  "testId": 115,
+  "testName": "count tokens endpoint",
+  "category": "API: Basics",
+  "prompt": "POST /v1/messages/count_tokens with \"hello world\" x 50.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"input_tokens\": 116\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"input_tokens\": 116\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"input_tokens\": 112\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"input_tokens\": 112\n}"
+    }
+  }
+}

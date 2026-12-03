@@ -230,8 +230,8 @@
               {/if}
             </div>
 
-            <!-- Metrics Strip -->
-            {#if metric}
+            <!-- Metrics Strip (hidden when nothing was measured) -->
+            {#if metric && (metric.tPerS || metric.elapsedS || metric.tokens)}
               <div class="metrics-strip">
                 <div class="metric-item">
                   <span class="lbl">Speed</span>

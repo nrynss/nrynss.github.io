@@ -1,0 +1,44 @@
+---
+title: "Local Engines: Strata vs Betelgeuse"
+description: "Inkling 2 Mini and MiniCPM-V 4.7 on two local inference engines, Strata and Betelgeuse, on one 12 GB GPU: an Anthropic API suite, Claude Code end to end, an Edit-tool investigation and the Sarvam Indic and programming tests."
+models:
+  - "Inkling 2 Mini"
+  - "MiniCPM-V 4.7 35B-A3B Q4_K_M"
+tags:
+  - "llm"
+  - "local-llm"
+  - "benchmarks"
+  - "strata"
+  - "betelgeuse"
+  - "inkling"
+  - "minicpm"
+date: "2026-12-03"
+---
+
+This is the data behind [Living Large Locally](/blog/living-large-locally/). Two mixture-of-experts models, each on two engines, all on one machine: an RTX 4070 SUPER (12 GB), a Ryzen 5 3600 and 78 GB of RAM.
+
+- **[Strata](https://github.com/Niko1221/Strata)** runs Inkling from its SQ-10 `.strata` pack and MiniCPM from its GGUF, through Strata's Qwen3.6-35B-A3B engine.
+- **[Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse)** v0.9.0, built from source for SM 8.9. It runs Inkling's original NVFP4/MXFP8/BF16 checkpoint on its native engine and MiniCPM through the llama.cpp GGUF path.
+
+### Speed
+
+| | Inkling · Strata | Inkling · Betelgeuse | MiniCPM · Strata | MiniCPM · Betelgeuse |
+|---|---|---|---|---|
+| Generation | 26 tok/s | 28.8 tok/s | 25 tok/s | 36.8 tok/s |
+| Prompt reading | ~630 tok/s | 900–1,190 tok/s | 208 tok/s | 445–863 tok/s |
+| 54k-token needle | 86 s | 70 s | 232 s | 56 s |
+| API suite | 21/23 | 16/23 | 20/23 | 18/23 |
+| Claude Code e2e | 5/5 | 4/5 | 5/5 | 5/5 |
+
+### What is in the explorer
+
+* **API (tests 101–123):** 23 checks of the Anthropic Messages API: message shape, system prompts, stop sequences, streaming, tool use and tool choice, JSON, determinism, error codes, images, a 54k-token needle and throughput.
+* **Claude Code (201–205):** `claude -p` with the engine as the backend. A plain reply, Write, Bash, a bug fix limited to Read and Edit, and a multi-step class-plus-tests task.
+* **Edit investigation (301–302), Inkling only:** the bug fix with no tool restrictions, three runs per engine, and a replay of Claude Code's real request frozen at the point where the engines split, sampled 8 times per variant.
+* **Multilingual and code (401–426), Strata only:** tests 1, 2, 21, 25, 26 and 8, 9, 10, 14 of the [Sarvam benchmarks](/benchmarks/sarvam/), numbered here as 400 plus the Sarvam id. The multilingual score checks script and language only, not translation quality.
+
+### Caveats
+
+* MiniCPM on Strata needs thinking turned off per request because of a parser bug ([Strata #7708](https://github.com/Niko1221/Strata/issues/7708)). On Betelgeuse, Claude Code needs a small proxy that folds its mid-conversation system message into the user turn.
+* MiniCPM's needle on Strata timed out in the suite and passed in 232 s with a longer timeout. Its first Claude Code run timed out reading the cold prompt and passed on a re-run.
+* Eight samples per variant is small. It is enough to separate 4/8 from 0/8, not to rank the Strata variants.

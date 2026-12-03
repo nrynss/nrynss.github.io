@@ -1,0 +1,20 @@
+{
+  "testId": 108,
+  "testName": "tool use single",
+  "category": "API: Tool use",
+  "prompt": "\"What's the weather in Oslo in celsius?\" with a get_weather tool. Expects one get_weather call with city Oslo.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"tool_use\": {\n    \"type\": \"tool_use\",\n    \"id\": \"call_f83fca27fbf94617926f4d53\",\n    \"name\": \"get_weather\",\n    \"input\": {\n      \"city\": \"Oslo\",\n      \"unit\": \"c\"\n    }\n  }\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"tool_use\": {\n    \"type\": \"tool_use\",\n    \"id\": \"HyEcxnCMKWA4JfEaOu5JvEL2sUWRueMe\",\n    \"name\": \"get_weather\",\n    \"input\": {\n      \"city\": \"Oslo\",\n      \"unit\": \"c\"\n    }\n  }\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"tool_use\": {\n    \"type\": \"tool_use\",\n    \"id\": \"call_5b6cf633ce874966b23ce468\",\n    \"name\": \"get_weather\",\n    \"input\": {\n      \"city\": \"Oslo\",\n      \"unit\": \"c\"\n    }\n  }\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"tool_use\": {\n    \"type\": \"tool_use\",\n    \"id\": \"6yzy7wtLTiOF5cYKgZYfRoQiNDvyzivg\",\n    \"name\": \"get_weather\",\n    \"input\": {\n      \"city\": \"Oslo\",\n      \"unit\": \"c\"\n    }\n  }\n}"
+    }
+  }
+}

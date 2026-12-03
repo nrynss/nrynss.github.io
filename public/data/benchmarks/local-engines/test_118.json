@@ -1,0 +1,20 @@
+{
+  "testId": 118,
+  "testName": "image input",
+  "category": "API: Capabilities",
+  "prompt": "A 64x64 solid red PNG: \"What single colour fills this image? One word.\"",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"red\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "FAIL: HTTP 500: {\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+    },
+    "minicpm-strata": {
+      "content": "FAIL: HTTP 400: {\"type\": \"error\", \"error\": {\"type\": \"invalid_request_error\", \"message\": \"this server was started without the vision encoder (run setup again and choose 'vision'), so it cannot read images\"}, \"request_id\": \"req_439fa2e3f283\"}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "FAIL: HTTP 500: {\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+    }
+  }
+}

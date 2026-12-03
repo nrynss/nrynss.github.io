@@ -1,0 +1,20 @@
+{
+  "testId": 202,
+  "testName": "Write a file",
+  "category": "Claude Code",
+  "prompt": "claude -p \"Create a file named fib.py containing a function fib(n) returning the nth Fibonacci number (fib(0)=0, fib(1)=1). Use the Write tool. Do not run it.\" --allowedTools Write",
+  "runs": {
+    "inkling-strata": {
+      "content": "Turns: 2, 43 s\n\nCreated `fib.py` with a `fib(n)` function: iterative loop, fib(0)=0, fib(1)=1, and a `ValueError` for negative `n`. I didn't run it, per your instruction."
+    },
+    "inkling-betelgeuse": {
+      "content": "Turns: 2, 40 s\n\nCreated `fib.py` in the workspace with a `fib(n)` function:\n\n- `fib(0)` returns 0, `fib(1)` returns 1, and `fib(n)` returns the nth Fibonacci number (iterative, O(n) time, O(1) space).\n- Raises `ValueError` for negative `n`.\n\nI did not run it, per your instructions."
+    },
+    "minicpm-strata": {
+      "content": "Turns: 2, 64 s\n\nThe file `fib.py` has been created with a `fib(n)` function that returns the nth Fibonacci number, where `fib(0)=0` and `fib(1)=1`. The implementation uses an iterative approach for efficiency."
+    },
+    "minicpm-betelgeuse": {
+      "content": "Note: Run through a small proxy that folds Claude Code's mid-conversation system message into the previous user turn; MiniCPM's template rejects a late system message and llama.cpp passes it through.\n\nTurns: 2, 55 s\n\nThe file `fib.py` has been created with a `fib(n)` function that returns the nth Fibonacci number, where `fib(0)=0` and `fib(1)=1`. The implementation uses an iterative approach for efficiency."
+    }
+  }
+}

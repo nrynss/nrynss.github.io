@@ -1,0 +1,148 @@
+---
+title: "Living Large Locally"
+description: "Driving supposedly big models with two new engines. Also known as wasting time on useless benchmarks."
+date: "2026-12-03T12:00:00+05:30"
+draft: true
+showComments: true
+tags:
+  - "llm"
+  - "local-llm"
+  - "benchmarks"
+  - "strata"
+  - "betelgeuse"
+  - "inkling"
+  - "minicpm"
+  - "claude-code"
+---
+
+<Notice title="TL;DR">
+
+I ran two local MoE models, Inkling 2 Mini and MiniCPM-V 4.7, on two new inference engines, [Strata](https://github.com/Niko1221/Strata) and [Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse). Betelgeuse reads prompts nearly twice as fast. Strata is the more complete server. The machine is the same as before: an RTX 4070 SUPER with 12 GB of VRAM and an ancient Ryzen 3600. I managed to slide MiniCPM into Strata with zero code changes, and it beat Inkling on my Indic tests. All with the help of our comrade Claude, who is basking in the Wall Street glory. Every result is on the [dashboard](/benchmarks/local-engines/).
+
+</Notice>
+
+## Shady is back!
+
+This is my second run at model analysis after [Sarvam](/blog/sarvam-maya/). That post preceded a long silence, primarily because it had become a monkey on my back. Agents and the couple of humans reading this article might wonder if this silence was also induced by a model. Happy to report that it isn't. Or wasn't? I might be rusty at writing after using AI to draft, re-draft and edit for many months. My time has been consumed by busy days and nights at work. I have been burning late nights and setting my agents to work through the days on side projects. If there was a [Devpost](https://devpost.com) hackathon that gave credits, I enrolled and made things. Some things utterly useless. Some things I really thought should have won. It is extremely seductive to do something in cybersecurity when you see things win that you know wouldn't get a second look from any CISO. But I participated to make things beyond security, not to mention to enrich long-running projects like [Vimanam](/blog/vibing-vith-vimanam/). Anyways, burning the candle at both ends has become my vice. Heck, the little I used to spend on alcohol and an occasional night at a bar is now spent on tokens. There are some interesting things among the dozens I made. I will be writing about them soon. For now, a peek at the [projects page](/projects/) will show you some of them. I have also been working on something non-competition related that I cannot wait to share. More on that later. Now that I have enthralled you with the utter banality of my life, let us move on.
+
+## Strata and Inkling
+
+I have been hearing about [Strata](https://github.com/Niko1221/Strata) and Inkling for months now. It seems like months and is probably months. I have been reading comment wars on Reddit about Strata, Inkling and the other new inference engines that have cropped up recently. Even though I was neck deep in local LLMs, I have been away from the scene for some time, barring my work with [Poocha](/blog/meow/) and some tiny model experiments. To be perfectly honest, Strata sounded quite daunting. Running big models at usable speeds on GPU-poor computers sounded like something with T&C in tiny print. I was expecting it to need a super fast SSD with massive amounts of storage. I was surprised to see that it did not. I finally bit the bullet last night after seeing post number 994884 on Strata, this one about Strata and Inkling Mini.
+
+[Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) has been making some waves. Competitive open models from the West have been rare since Gemma 4 dropped. Recently, quite a few have dropped. Beam from Reflection (I used it quite a bit thanks to the free inference) and Mistral 4 broke that dry spell. Today, Amazon dropped a massive 1.1T-parameter model called [Ergo](https://huggingface.co/Amazon-FMR/Ergo). Inkling 2 Mini is different in that it is possible to run it on a desktop PC, albeit a powerful one. I had tried Inkling 2 in [OpenCode](https://opencode.ai) for an SVG task and was quite content with the output.
+
+I downloaded Strata and set up Inkling 2 Mini on it. My expectations were high until I saw 26 tokens per second quite consistently. Not something I want to use on a daily basis. Still, the responses were coherent and quite nice. They did not have the toy-like feel of the smaller models I am used to running locally. I decided to use Claude to drive [Claude Code](https://claude.com/claude-code) evals and other evals on the model. I have been working on [Agent Governance](https://docs.endorlabs.com/agent-governance) at [Endor Labs](https://www.endorlabs.com). It has become a habit for me to use Claude to drive Claude Code sessions that trip policies, to get some nice data for my work. Driving Claude to drive Claude has a nice ring to it. At work, I drive Claude to drive Cursor, Codex and OpenCode!
+
+All the prompts, raw outputs and scores are on the [dashboard](/benchmarks/local-engines/) if you want to peruse them.
+
+First, a plain API suite of 23 checks: message shape, system prompts, streaming, tool use, JSON, determinism, error handling, a 54k-token needle in a haystack, and throughput.
+
+| Check | Inkling on Strata |
+|---|---|
+| API suite | 21/23 |
+| Generation | 26 tok/s |
+| Time to first token | 0.79 s |
+| Prompt reading | ~630 tok/s |
+| 54k-token needle | found, 86 s |
+
+The two failures: it ignores `tool_choice: any`, and an unknown model name gets a 200 instead of an error. Then Claude Code end to end, through `claude -p` with Strata as the backend: say a word, write a file, run a Bash command, fix a bug, and a multi-step task that writes a class, writes unit tests and runs them. **5/5.** That is a usable local coding agent on a 12 GB card. Set something up at night and go to sleep. You might get something usable in the morning if you harness it properly.
+
+I pulled the multilingual tests from the [Sarvam benchmark suite](/benchmarks/sarvam/): technical translation, product copy, encoding robustness, romanized Indic input and comprehension of an ISRO passage, 43 prompts across ten Indian languages. The judgement is on syntax, not semantics. The score completely ignores whether the translation is actually good. The primary reason for that is my laziness. The secondary reason is my lack of comprehension of Indic languages, barring two.
+
+| Model | Multilingual (auto score) | Programming |
+|---|---|---|
+| Sarvam-105B (bf16, cloud) | 36/43 | 4/4 |
+| Qwen3-30B (bf16, cloud) | 36/43 | 4/4 |
+| MiniCPM-V 4.7 Q4 (Strata) | 35/43 | 4/4 |
+| Inkling 2 Mini SQ-10 (Strata) | 31/43 | 4/4 |
+
+Inkling is solid on code and weak on Indic. The Rust code it wrote was quite nice. Its romanized Telugu wandered into Kannada.
+
+## MiniCPM
+
+My first question was whether Sarvam-105B could become a Strata model. Strata is open source. It has no engine for Sarvam's DeepSeek-style MLA architecture. I was brave enough to check whether I could write one despite having no comprehension of C. When you are armed with Claude, you have a Quixotic confidence around you. I code in Lean by the way. Beyond C. The Strata maintainer, on the other hand, has been more grounded. Their recent stance on new models is "stability first". A real port would mean new engine work, and I doubt they would even look at a 100k patch from an unknown dude for an exotic model.
+
+Once again, I went hunting with Claude, this time for a sensible model in the same weight class as Inkling 2 Mini. The answer was [MiniCPM-V 4.7 35B-A3B](https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf). Its text model is identical to Qwen3.6-35B-A3B, which Strata supports, apart from a slightly smaller vocabulary. The GGUF even declares the same architecture. Reading Strata's loader said it should work, and it did, for text. Vision is another story. MiniCPM's image projector is a type that Strata's vision tower does not support.
+
+MiniCPM is from [OpenBMB](https://www.openbmb.cn), yet another Chinese AI lab making very competent models. I have been eyeing [MiniCPM-V 4.7 1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B) for an on-device version of [Poocha](/blog/meow/). As I was writing this piece, they dropped [MiniCPM 5 15B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B). If not benchmaxxed, it looks quite ridiculous for its size.
+
+So anyways, I took MiniCPM-V 4.7 out for a drive.
+
+### The bug
+
+Replies came back empty. Everything else looked good. I finally figured out the issue.
+
+MiniCPM's chat template always ends the prompt with an already-closed thinking block, `<think>\n\n</think>`. Therefore, the model answers directly. Strata decides how to parse the reply from the request alone, not from the prompt it rendered. A request that does not explicitly turn thinking off is parsed as if the model will think first. Since the closing tag is already in the prompt, the whole answer stays "reasoning". Strata's own docstring says the parser must match the rendered prompt. The code only reads the request.
+
+The workaround was a tiny local proxy that adds "thinking off" to every request. The fix belongs upstream, so I filed the issue: [Strata #7708](https://github.com/Niko1221/Strata/issues/7708). Any model whose template pre-closes thinking will hit it.
+
+### MiniCPM on Strata
+
+| | MiniCPM-V 4.7 on Strata |
+|---|---|
+| API suite | 20/23 (passes `tool_choice: any`, which Inkling ignores) |
+| Generation | 25 tok/s |
+| Time to first token | 0.3 s |
+| Prompt reading | 208 tok/s |
+| 54k-token needle | found, 232 s |
+| Claude Code | 5/5, after a re-run |
+
+The slow part is prompt reading. Only 16 of its 256 experts per layer fit in VRAM, so long prompts crawl. Claude Code's first request is a 20,449-token system prompt, which took 202 seconds and blew the test's three-minute timeout. After that, Strata reuses most of the prompt from cache and the turns are quick.
+
+On code, it passes everything, but it thinks out loud in comments. One answer ran a regex, did nothing with it, wrote "Actually, let's refine the regex…", and ran a second one. Inkling's code is the one I would paste as is. Also, ask MiniCPM who it is and it says it was trained by Google. It was not.
+
+## Straight from the land of Beeblebrox
+
+I recalled another inference engine I have been hearing about called [Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse). It is a [llama.cpp](https://github.com/ggml-org/llama.cpp) fork whose native Inkling engine is based on Strata's own Inkling work. It runs the original Inkling checkpoint, about 20 GB of mixed NVFP4, MXFP8 and BF16 weights, without converting it. Since it is llama.cpp underneath, it also runs plain GGUF files.
+
+Getting it running took a few detours:
+
+- **No binary for my card.** The release binary is built for the RTX 3060 only (compute capability 8.6). The RTX 4070 SUPER is 8.9. The installer's build-from-source mode crashed on a shell bug before compiling anything. So I had Claude build it by following the [docs](https://github.com/Betelgeuse-AI/Betelgeuse/blob/main/docs/betelgeuse.md#configure-and-build).
+- **The VRAM margin.** The engine sizes its expert cache from whatever VRAM is free, minus 64 MB. With a browser open, it failed to start. A 1 GB margin fixed it.
+- **My own memory engine was in the way.** Of the 4.6 GB of VRAM in use before I started, 1.4 GB was [Lambo](/blog/mooshik-and-lambo/), my graph memory service, with its embedding model parked on the GPU.
+- **MiniCPM and Claude Code.** Claude Code sends a system message in the middle of the conversation. MiniCPM's template only allows one at the start, and llama.cpp passes it through. So every request was a server error. Strata quietly converts that message to a user turn. On Betelgeuse, I folded it in with the same little proxy.
+
+P.S. A little book for the ones confused by the [heading](https://hitchhikers.fandom.com/wiki/Betelgeuse).
+
+## Head to head
+
+With everything else closed, both models on both engines:
+
+| | Inkling / Strata | Inkling / Betelgeuse | MiniCPM / Strata | MiniCPM / Betelgeuse |
+|---|---|---|---|---|
+| API suite | 21/23 | 16/23 | 20/23 | 18/23 |
+| Generation | 26 tok/s | 29 tok/s | 25 tok/s | 37 tok/s |
+| Prompt reading | ~630 tok/s | 900–1,190 tok/s | ~208 tok/s | 445–863 tok/s |
+| 54k needle | 86 s | 70 s | 232 s | 56 s |
+| Claude Code e2e | 5/5 | 4/5 | 5/5 | 5/5 |
+
+Betelgeuse is faster everywhere that matters, and prompt reading is where it shines. Inkling reads Claude Code's prompt in about 20 seconds. That prompt is about 24k tokens in Inkling's tokenizer; MiniCPM's tokenizer counts the same prompt as 20,449. The lower API scores are mostly llama.cpp's Anthropic API gaps. Stop sequences and forced tool calls are ignored, and a malformed request gets a 200 or 500 instead of a 4xx.
+
+One caveat cuts the other way. Betelgeuse never reused a prompt across fresh Claude Code sessions. Strata reads slower but reuses most of the system prompt after the first session. Short tasks favour Betelgeuse; long sessions narrow the gap.
+
+## The mystery of the missing Edit
+
+Inkling's one Claude Code failure on Betelgeuse was the bug-fix test. It found the bug, reached for the Write tool, which the test does not allow, and stopped. So I removed the restriction and ran the test three times on each engine.
+
+| | Strata | Betelgeuse |
+|---|---|---|
+| Fixed the bug | 3/3 | 2/3 |
+| Used the Edit tool | 3 times out of 3 | never |
+
+On Betelgeuse, Inkling tries to fix files from the shell instead. One run got a `sed -i` through and fixed the file that way. In the others, its shell commands needed approval and were denied; it then fell back to Write once and gave up once. Same model, same request.
+
+To find out why, I froze Claude Code's real request at the exact moment the two engines split, and sampled the next tool call eight times per variant.
+
+| Variant | Picked Edit |
+|---|---|
+| Strata, default | 4 of 8 |
+| Strata with Betelgeuse's sampling | 2 of 8 |
+| Betelgeuse, default | 0 of 8 |
+| Betelgeuse with Strata's sampling | 0 of 8 |
+| Betelgeuse with Strata's message handling | 0 of 8 |
+| Betelgeuse with full dense attention | 0 of 8 |
+| Betelgeuse with sparse attention off | 0 of 8 |
+
+The chat template is byte-identical on both engines, and so is the thinking level. Sampling nudges it a little. My prime suspect was Betelgeuse's attention shortcuts: a compressed attention cache plus sparse attention, which could plausibly blur the tool list at the start of a 24k-token prompt. Turning both off changed nothing. The next step would be to compare the exact tokens each server renders from the same request, and then the weights themselves. Strata runs its own SQ-10 pack of Inkling, while Betelgeuse runs the original checkpoint, so "same model" comes with an asterisk. Every sample is on the [dashboard](/benchmarks/local-engines/) under "Edit investigation".
+
+At this point, I decided that some mysteries can stay unsolved a while longer. Time to write this up before I forget. A nice warm bed awaits me.

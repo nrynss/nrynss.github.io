@@ -1,0 +1,20 @@
+{
+  "testId": 105,
+  "testName": "max tokens truncation",
+  "category": "API: Basics",
+  "prompt": "\"Count from 1 to 500\" with max_tokens 40. Expects stop_reason max_tokens.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"usage\": {\n    \"input_tokens\": 1,\n    \"output_tokens\": 40,\n    \"cache_creation_input_tokens\": 27,\n    \"cache_read_input_tokens\": 0\n  }\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"usage\": {\n    \"cache_read_input_tokens\": 0,\n    \"input_tokens\": 28,\n    \"output_tokens\": 40\n  }\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"usage\": {\n    \"input_tokens\": 1,\n    \"output_tokens\": 40,\n    \"cache_creation_input_tokens\": 25,\n    \"cache_read_input_tokens\": 0\n  }\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"usage\": {\n    \"cache_read_input_tokens\": 0,\n    \"input_tokens\": 26,\n    \"output_tokens\": 40\n  }\n}"
+    }
+  }
+}

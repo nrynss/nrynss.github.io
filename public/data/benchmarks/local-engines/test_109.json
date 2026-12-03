@@ -1,0 +1,20 @@
+{
+  "testId": 109,
+  "testName": "tool result roundtrip",
+  "category": "API: Tool use",
+  "prompt": "Same question, then a tool_result \"Oslo: -3 C, heavy snow\". Expects an answer that uses the result.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"Oslo: -3°C, heavy snow, wind 40 km/h.\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"text\": \"Oslo is currently -3°C with heavy snow and wind at 40 km/h.\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"text\": \"The weather in Oslo is currently -3°C with heavy snow and wind speeds of 40 km/h.\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"text\": \"The weather in Oslo is currently -3°C with heavy snow and winds blowing at 40 km/h.\"\n}"
+    }
+  }
+}

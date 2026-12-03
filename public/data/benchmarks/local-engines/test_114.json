@@ -1,0 +1,20 @@
+{
+  "testId": 114,
+  "testName": "determinism temp0",
+  "category": "API: Basics",
+  "prompt": "\"Name three colours\" three times at temperature 0. Expects identical outputs.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"output\": \"red, blue, green\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"output\": \"red, green, blue\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"output\": \"Red, Blue, Green\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"output\": \"Red, Blue, Green\"\n}"
+    }
+  }
+}

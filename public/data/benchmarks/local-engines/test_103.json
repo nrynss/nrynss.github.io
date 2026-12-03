@@ -1,0 +1,20 @@
+{
+  "testId": 103,
+  "testName": "system prompt adherence",
+  "category": "API: Basics",
+  "prompt": "System: \"You are a pirate. Always begin every reply with the exact word 'Arr'.\" User: \"What is the capital of France?\"",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"Arr, the capital of France is Paris.\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"text\": \"Arr — the capital of France is Paris.\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"text\": \"Arr The capital of France is Paris.\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"text\": \"Arr Paris\"\n}"
+    }
+  }
+}

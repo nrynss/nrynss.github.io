@@ -1,0 +1,20 @@
+{
+  "testId": 102,
+  "testName": "basic message shape",
+  "category": "API: Basics",
+  "prompt": "User: \"Reply with exactly the word: pong\". Checks id/type/role/content/stop_reason/usage and stop_reason end_turn.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"pong\",\n  \"latency_s\": 2.42,\n  \"usage\": {\n    \"input_tokens\": 1,\n    \"output_tokens\": 38,\n    \"cache_creation_input_tokens\": 22,\n    \"cache_read_input_tokens\": 0\n  },\n  \"block_types\": [\n    \"thinking\",\n    \"text\"\n  ]\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"text\": \"pong\",\n  \"latency_s\": 8.65,\n  \"usage\": {\n    \"cache_read_input_tokens\": 0,\n    \"input_tokens\": 23,\n    \"output_tokens\": 47\n  },\n  \"block_types\": [\n    \"thinking\",\n    \"text\"\n  ]\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"text\": \"pong\",\n  \"latency_s\": 0.59,\n  \"usage\": {\n    \"input_tokens\": 1,\n    \"output_tokens\": 2,\n    \"cache_creation_input_tokens\": 18,\n    \"cache_read_input_tokens\": 0\n  },\n  \"block_types\": [\n    \"text\"\n  ]\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"text\": \"pong\",\n  \"latency_s\": 0.4,\n  \"usage\": {\n    \"cache_read_input_tokens\": 0,\n    \"input_tokens\": 19,\n    \"output_tokens\": 2\n  },\n  \"block_types\": [\n    \"text\"\n  ]\n}"
+    }
+  }
+}

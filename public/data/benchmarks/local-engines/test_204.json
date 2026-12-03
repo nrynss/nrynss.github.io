@@ -1,0 +1,20 @@
+{
+  "testId": 204,
+  "testName": "Fix a bug (Read + Edit only)",
+  "category": "Claude Code",
+  "prompt": "claude -p \"greet.py has a bug. Read it and fix it with the Edit tool.\" --allowedTools Read,Edit",
+  "runs": {
+    "inkling-strata": {
+      "content": "Turns: 7, 66 s\n\nFixed. `greet.py` had a typo: line 2 used `nam` (undefined) instead of the parameter `name`. I changed it to:\n\n```python\ndef greet(name):\n    return \"Hello, \" + name\n```\n\nThe edit is applied. I didn't run the function to verify it — the test command requires approval in this environment and wasn't granted, so I haven't executed it. The fix itself is a minimal, unambiguous change (one identifier to the correct parameter name), so it's safe, but I can't confirm it runs without your approval of the test."
+    },
+    "inkling-betelgeuse": {
+      "content": "Note: Inkling found the bug but tried to use Write, which this test does not allow, so greet.py stayed broken.\n\nTurns: 7, 105 s\n\nThe write didn't go through — the permission system blocked it, and I can't grant that myself. Here's where things stand:\n\n**The bug** (confirmed by reading the file): `greet.py` line 2 is\n```python\nreturn \"Hello, \" + nam\n```\n`nam` is undefined — it should be `name`, the function parameter. As written, calling `greet()` would raise `NameError`.\n\n**The fix**: change `nam` → `name` on line 2, i.e.\n```python\ndef greet(name):\n    return \"Hello, \" + name\n```\n\n**What's blocked**: I attempted to apply the fix via `Write`, but the harness reported the write was requested without the user having granted permission. I won't route around that by writing the file through a Bash heredoc or `sed` instead — that would bypass the permission check. So the fix is not applied yet.\n\n**To finish**, you need to either grant write permission for the workspace (or tell me to proceed), and I can apply the one-line change. If you'd rather do it yourself, it's a single edit: `nam` → `name` in the return statement."
+    },
+    "minicpm-strata": {
+      "content": "Turns: 3, 42 s\n\nFixed. The bug was a typo on line 2: `nam` should have been `name`. The function now correctly returns `\"Hello, \" + name`."
+    },
+    "minicpm-betelgeuse": {
+      "content": "Note: Run through a small proxy that folds Claude Code's mid-conversation system message into the previous user turn; MiniCPM's template rejects a late system message and llama.cpp passes it through.\n\nTurns: 3, 56 s\n\nFixed. The bug was a typo where `nam` was used instead of `name` in the `greet` function. The file now correctly returns `\"Hello, \" + name`."
+    }
+  }
+}

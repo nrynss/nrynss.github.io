@@ -1,0 +1,20 @@
+{
+  "testId": 117,
+  "testName": "error bad request",
+  "category": "API: Errors",
+  "prompt": "messages: \"not-a-list\". Expects a 4xx.",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"status\": 400,\n  \"body\": \"{\\\"type\\\": \\\"error\\\", \\\"error\\\": {\\\"type\\\": \\\"invalid_request_error\\\", \\\"message\\\": \\\"messages must be a list of objects (a string was sent that is not JSON)\\\"}, \\\"request_id\\\": \\\"req_88555c3ef08b\\\"}\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "FAIL: expected 4xx, got 200"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"status\": 400,\n  \"body\": \"{\\\"type\\\": \\\"error\\\", \\\"error\\\": {\\\"type\\\": \\\"invalid_request_error\\\", \\\"message\\\": \\\"messages must be a list of objects (a string was sent that is not JSON)\\\"}, \\\"request_id\\\": \\\"req_7da285e655fb\\\"}\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "FAIL: expected 4xx, got 500"
+    }
+  }
+}

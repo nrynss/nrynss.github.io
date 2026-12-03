@@ -35,6 +35,11 @@
 
   let { runs, metrics }: Props = $props();
 
+  // Ids of the tests that carry per-language sub-prompts
+  let multilingualIds = $derived(
+    [...new Set(metrics.filter(m => m.subs).map(m => m.testId))].sort((a, b) => a - b)
+  );
+
   // Extract all distinct languages dynamically
   let languages = $derived.by(() => {
     const langSet = new Set<string>();
@@ -96,7 +101,7 @@
   <div class="header">
     <h3>Multilingual Script Correctness Heatmap</h3>
     <p class="description">
-      Percentage of multilingual tests (1, 2, 21, 25, 26) where the model responded in the correct native script.
+      Percentage of multilingual tests ({multilingualIds.join(', ')}) where the model responded in the correct native script.
     </p>
   </div>
 

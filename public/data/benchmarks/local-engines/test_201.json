@@ -1,0 +1,20 @@
+{
+  "testId": 201,
+  "testName": "Plain reply",
+  "category": "Claude Code",
+  "prompt": "claude -p \"Reply with exactly: STRATA_OK\" no tools",
+  "runs": {
+    "inkling-strata": {
+      "content": "Turns: 1, 34 s\n\nSTRATA_OK"
+    },
+    "inkling-betelgeuse": {
+      "content": "Turns: 1, 24 s\n\nSTRATA_OK"
+    },
+    "minicpm-strata": {
+      "content": "Note: First attempt timed out at 180 s: the cold 20,449-token Claude Code prompt took 202 s to read. Re-run with a 600 s cap passed in 38 s (prompt cached). Shown: the re-run.\n\nTurns: 1, 38 s\n\nSTRATA_OK"
+    },
+    "minicpm-betelgeuse": {
+      "content": "Note: Run through a small proxy that folds Claude Code's mid-conversation system message into the previous user turn; MiniCPM's template rejects a late system message and llama.cpp passes it through.\n\nTurns: 1, 47 s\n\nSTRATA_OK"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "testId": 205,
+  "testName": "Class + tests + run",
+  "category": "Claude Code",
+  "prompt": "claude -p \"Create stack.py with a Stack class (push, pop, peek, is_empty; pop/peek on empty raise IndexError). Then create test_stack.py with unittest tests and run them with: python3 -m unittest test_stack -v. Fix anything that fails.\" --allowedTools Write,Edit,Read,Bash(python3:*)",
+  "runs": {
+    "inkling-strata": {
+      "content": "Turns: 5, 75 s\n\nAll 6 tests pass. Both files are in the workspace:\n\n- `stack.py` — `Stack` class with `push`, `pop`, `peek`, `is_empty`; `pop`/`peek` on an empty stack raise `IndexError`.\n- `test_stack.py` — unittest tests covering empty state, push/peek, pop ordering, and the empty-stack error behavior.\n\n```\nRan 6 tests ... OK\n```"
+    },
+    "inkling-betelgeuse": {
+      "content": "Turns: 7, 82 s\n\nBoth files are created and all 6 tests pass:\n\n- `stack.py` — `Stack` class with `push`, `pop`, `peek`, `is_empty`; `pop`/`peek` raise `IndexError` on an empty stack.\n- `test_stack.py` — unittest tests covering initial empty state, push/peek, pop order (LIFO), peek not removing, and both empty-stack error cases.\n\n`python3 -m unittest test_stack -v` → 6 tests, all `ok`, `OK`. Nothing failed, so no fixes were needed.\n\nOne unrelated observation: `greet.py` has a typo (`nam` instead of `name`) that would raise `NameError` if `greet()` is called — I left it alone since it's outside this task, but flag it in case you want it fixed."
+    },
+    "minicpm-strata": {
+      "content": "Turns: 4, 72 s\n\nAll 5 tests pass. Here's a summary of what was created:\n\n**`stack.py`** - A `Stack` class with:\n- `push(item)` - adds an item to the top of the stack\n- `pop()` - removes and returns the top item (raises `IndexError` if empty)\n- `peek()` - returns the top item without removing it (raises `IndexError` if empty)\n- `is_empty()` - returns `True` if the stack is empty\n\n**`test_stack.py`** - Unit tests covering all methods, including error cases for `pop` and `peek` on empty stacks.\n\nAll tests pass successfully."
+    },
+    "minicpm-betelgeuse": {
+      "content": "Note: Run through a small proxy that folds Claude Code's mid-conversation system message into the previous user turn; MiniCPM's template rejects a late system message and llama.cpp passes it through.\n\nTurns: 4, 67 s\n\nAll 5 tests pass. Here's a summary:\n\n- **`stack.py`**: Created a `Stack` class with `push`, `pop`, `peek`, and `is_empty` methods. `pop` and `peek` raise `IndexError` when the stack is empty.\n- **`test_stack.py`**: Created unittest tests covering all methods and edge cases.\n- **Tests**: All 5 tests pass successfully."
+    }
+  }
+}

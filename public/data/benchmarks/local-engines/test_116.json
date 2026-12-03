@@ -1,0 +1,20 @@
+{
+  "testId": 116,
+  "testName": "error unknown model",
+  "category": "API: Errors",
+  "prompt": "Request for model \"no-such-model-xyz\". Expects a 4xx.",
+  "runs": {
+    "inkling-strata": {
+      "content": "FAIL: expected 4xx, got 200"
+    },
+    "inkling-betelgeuse": {
+      "content": "FAIL: expected 4xx, got 200"
+    },
+    "minicpm-strata": {
+      "content": "FAIL: expected 4xx, got 200"
+    },
+    "minicpm-betelgeuse": {
+      "content": "FAIL: expected 4xx, got 200"
+    }
+  }
+}

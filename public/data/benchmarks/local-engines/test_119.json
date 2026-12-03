@@ -1,0 +1,20 @@
+{
+  "testId": 119,
+  "testName": "reasoning arithmetic",
+  "category": "API: Capabilities",
+  "prompt": "\"What is 48 * 37 - 129? Reply with just the final integer.\" (1647)",
+  "runs": {
+    "inkling-strata": {
+      "content": "{\n  \"text\": \"1647\"\n}"
+    },
+    "inkling-betelgeuse": {
+      "content": "{\n  \"text\": \"1647\"\n}"
+    },
+    "minicpm-strata": {
+      "content": "{\n  \"text\": \"1647\"\n}"
+    },
+    "minicpm-betelgeuse": {
+      "content": "{\n  \"text\": \"1647\"\n}"
+    }
+  }
+}

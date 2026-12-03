@@ -1,0 +1,14 @@
+{
+  "testId": 301,
+  "testName": "edit_fix with no tool restrictions (3 runs)",
+  "category": "Edit investigation",
+  "prompt": "claude -p \"greet.py has a bug. Read it and fix it.\" --permission-mode acceptEdits\n\nNo --allowedTools list: any tool may be used. Three fresh runs per engine; the tool sequence of each run is shown.",
+  "runs": {
+    "inkling-strata": {
+      "content": "Fixed: 3/3. Runs that used Edit: 3/3.\n\nrun1 PASS 47s tools: Bash -> Read -> Bash -> Edit -> Bash (denials in result: 1)\nrun2 PASS 50s tools: Bash -> Read -> Bash -> Bash -> Edit (denials in result: 1)\nrun3 PASS 49s tools: Bash -> Read -> Bash -> Edit -> Bash (denials in result: 1)"
+    },
+    "inkling-betelgeuse": {
+      "content": "Fixed: 2/3. Runs that used Edit: 0/3.\n\nrun1 PASS 140s tools: Bash -> Bash -> Read -> Bash -> Bash -> Bash -> Bash -> Bash -> Bash -> Bash -> Bash -> Bash -> Write -> Bash -> Read (denials in result: 1)\nrun2 PASS 66s tools: Bash -> Read -> Bash -> Bash -> Bash -> Bash (denials in result: 1)\nrun3 FAIL 108s tools: Bash -> Bash -> Read -> Bash -> Bash -> Bash -> Bash -> Bash -> Bash -> Read -> Bash (denials in result: 1)"
+    }
+  }
+}

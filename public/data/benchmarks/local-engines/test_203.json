@@ -1,0 +1,20 @@
+{
+  "testId": 203,
+  "testName": "Run a Bash command",
+  "category": "Claude Code",
+  "prompt": "claude -p \"Use the Bash tool to run: python3 -c 'print(6*7)'. Then tell me the number it printed.\" --allowedTools Bash(python3:*)",
+  "runs": {
+    "inkling-strata": {
+      "content": "Turns: 2, 38 s\n\nIt printed **42**."
+    },
+    "inkling-betelgeuse": {
+      "content": "Turns: 2, 27 s\n\nIt printed **42**."
+    },
+    "minicpm-strata": {
+      "content": "Turns: 2, 35 s\n\nThe number printed is **42**."
+    },
+    "minicpm-betelgeuse": {
+      "content": "Note: Run through a small proxy that folds Claude Code's mid-conversation system message into the previous user turn; MiniCPM's template rejects a late system message and llama.cpp passes it through.\n\nTurns: 2, 49 s\n\nThe number printed is 42."
+    }
+  }
+}

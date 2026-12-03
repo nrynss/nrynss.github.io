@@ -52,7 +52,10 @@
       map.get(m.testId)!.runs[m.runId] = m.tPerS;
     }
 
-    return Array.from(map.values()).sort((a, b) => a.id - b.id);
+    // Skip tests where no run recorded a speed (e.g. pass/fail-only checks).
+    return Array.from(map.values())
+      .filter(t => Object.values(t.runs).some(v => v > 0))
+      .sort((a, b) => a.id - b.id);
   });
 
   // Calculate height and sizing dynamically

@@ -1,0 +1,2108 @@
+[
+  {
+    "runId": "inkling-strata",
+    "testId": 101,
+    "testName": "models endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.01,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 101,
+    "testName": "models endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.01,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 101,
+    "testName": "models endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.01,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 101,
+    "testName": "models endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.01,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 102,
+    "testName": "basic message shape",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.42,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 102,
+    "testName": "basic message shape",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 8.65,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 102,
+    "testName": "basic message shape",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.59,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 102,
+    "testName": "basic message shape",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.4,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 103,
+    "testName": "system prompt adherence",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.21,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 103,
+    "testName": "system prompt adherence",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.2,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 103,
+    "testName": "system prompt adherence",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.57,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 103,
+    "testName": "system prompt adherence",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.59,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 104,
+    "testName": "multi turn memory",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.44,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 104,
+    "testName": "multi turn memory",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.35,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 104,
+    "testName": "multi turn memory",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.63,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 104,
+    "testName": "multi turn memory",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.74,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 105,
+    "testName": "max tokens truncation",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.28,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 105,
+    "testName": "max tokens truncation",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.92,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 105,
+    "testName": "max tokens truncation",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.38,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 105,
+    "testName": "max tokens truncation",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.46,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 106,
+    "testName": "stop sequences",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.54,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 106,
+    "testName": "stop sequences",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.02,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 106,
+    "testName": "stop sequences",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.58,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 106,
+    "testName": "stop sequences",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.61,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 107,
+    "testName": "streaming events",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.68,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 107,
+    "testName": "streaming events",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 107,
+    "testName": "streaming events",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.68,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 107,
+    "testName": "streaming events",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.62,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 108,
+    "testName": "tool use single",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.62,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 108,
+    "testName": "tool use single",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.84,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 108,
+    "testName": "tool use single",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.73,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 108,
+    "testName": "tool use single",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.26,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 109,
+    "testName": "tool result roundtrip",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 7.96,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 109,
+    "testName": "tool result roundtrip",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 7.88,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 109,
+    "testName": "tool result roundtrip",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.63,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 109,
+    "testName": "tool result roundtrip",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.81,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 110,
+    "testName": "tool choice forced",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.07,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 110,
+    "testName": "tool choice forced",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.58,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 110,
+    "testName": "tool choice forced",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.71,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 110,
+    "testName": "tool choice forced",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 29.39,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 111,
+    "testName": "tool choice none or any",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.25,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 111,
+    "testName": "tool choice none or any",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 6.82,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 111,
+    "testName": "tool choice none or any",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 2.82,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 111,
+    "testName": "tool choice none or any",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.03,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 112,
+    "testName": "parallel tool calls",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 6.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 112,
+    "testName": "parallel tool calls",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 6.77,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 112,
+    "testName": "parallel tool calls",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.43,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 112,
+    "testName": "parallel tool calls",
+    "category": "API: Tool use",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.76,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 113,
+    "testName": "json output",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 9.57,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 113,
+    "testName": "json output",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 12.69,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 113,
+    "testName": "json output",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.4,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 113,
+    "testName": "json output",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.38,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 114,
+    "testName": "determinism temp0",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 11.01,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 114,
+    "testName": "determinism temp0",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 9.96,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 114,
+    "testName": "determinism temp0",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.32,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 114,
+    "testName": "determinism temp0",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.75,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 115,
+    "testName": "count tokens endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 115,
+    "testName": "count tokens endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 115,
+    "testName": "count tokens endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 115,
+    "testName": "count tokens endpoint",
+    "category": "API: Basics",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 116,
+    "testName": "error unknown model",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.63,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 116,
+    "testName": "error unknown model",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.89,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 116,
+    "testName": "error unknown model",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.45,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 116,
+    "testName": "error unknown model",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.43,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 117,
+    "testName": "error bad request",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 117,
+    "testName": "error bad request",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 16.55,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 117,
+    "testName": "error bad request",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 117,
+    "testName": "error bad request",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 118,
+    "testName": "image input",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.48,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 118,
+    "testName": "image input",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 118,
+    "testName": "image input",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 118,
+    "testName": "image input",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 119,
+    "testName": "reasoning arithmetic",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 4.21,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 119,
+    "testName": "reasoning arithmetic",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 3.31,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 119,
+    "testName": "reasoning arithmetic",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.49,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 119,
+    "testName": "reasoning arithmetic",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.43,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 120,
+    "testName": "code generation exec",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 9.2,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 120,
+    "testName": "code generation exec",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 11.3,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 120,
+    "testName": "code generation exec",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.5,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 120,
+    "testName": "code generation exec",
+    "category": "API: Capabilities",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 1.41,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 121,
+    "testName": "long context needle",
+    "category": "API: Long context & speed",
+    "tokens": 0,
+    "promptTokens": 54027,
+    "tPerS": 0,
+    "elapsedS": 85.73,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 121,
+    "testName": "long context needle",
+    "category": "API: Long context & speed",
+    "tokens": 0,
+    "promptTokens": 54027,
+    "tPerS": 0,
+    "elapsedS": 70.27,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 121,
+    "testName": "long context needle",
+    "category": "API: Long context & speed",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 300.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 121,
+    "testName": "long context needle",
+    "category": "API: Long context & speed",
+    "tokens": 0,
+    "promptTokens": 48026,
+    "tPerS": 0,
+    "elapsedS": 55.85,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 122,
+    "testName": "context overflow error",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.05,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 122,
+    "testName": "context overflow error",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.29,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 122,
+    "testName": "context overflow error",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.06,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 122,
+    "testName": "context overflow error",
+    "category": "API: Errors",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0.32,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 123,
+    "testName": "throughput",
+    "category": "API: Long context & speed",
+    "tokens": 590,
+    "promptTokens": 0,
+    "tPerS": 26.1,
+    "elapsedS": 22.65,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 123,
+    "testName": "throughput",
+    "category": "API: Long context & speed",
+    "tokens": 1500,
+    "promptTokens": 0,
+    "tPerS": 28.8,
+    "elapsedS": 52.03,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 123,
+    "testName": "throughput",
+    "category": "API: Long context & speed",
+    "tokens": 648,
+    "promptTokens": 0,
+    "tPerS": 25,
+    "elapsedS": 25.91,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 123,
+    "testName": "throughput",
+    "category": "API: Long context & speed",
+    "tokens": 612,
+    "promptTokens": 0,
+    "tPerS": 36.8,
+    "elapsedS": 16.62,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 201,
+    "testName": "Plain reply",
+    "category": "Claude Code",
+    "tokens": 55,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 34.2,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 201,
+    "testName": "Plain reply",
+    "category": "Claude Code",
+    "tokens": 77,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 23.6,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 201,
+    "testName": "Plain reply",
+    "category": "Claude Code",
+    "tokens": 4,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 38.4,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 201,
+    "testName": "Plain reply",
+    "category": "Claude Code",
+    "tokens": 4,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 47.2,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 202,
+    "testName": "Write a file",
+    "category": "Claude Code",
+    "tokens": 274,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 43.4,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 202,
+    "testName": "Write a file",
+    "category": "Claude Code",
+    "tokens": 468,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 40.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 202,
+    "testName": "Write a file",
+    "category": "Claude Code",
+    "tokens": 240,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 63.8,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 202,
+    "testName": "Write a file",
+    "category": "Claude Code",
+    "tokens": 277,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 54.7,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 203,
+    "testName": "Run a Bash command",
+    "category": "Claude Code",
+    "tokens": 135,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 38.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 203,
+    "testName": "Run a Bash command",
+    "category": "Claude Code",
+    "tokens": 99,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 26.8,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 203,
+    "testName": "Run a Bash command",
+    "category": "Claude Code",
+    "tokens": 68,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 35,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 203,
+    "testName": "Run a Bash command",
+    "category": "Claude Code",
+    "tokens": 45,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 49.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 204,
+    "testName": "Fix a bug (Read + Edit only)",
+    "category": "Claude Code",
+    "tokens": 810,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 66.3,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 204,
+    "testName": "Fix a bug (Read + Edit only)",
+    "category": "Claude Code",
+    "tokens": 1930,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 104.8,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 204,
+    "testName": "Fix a bug (Read + Edit only)",
+    "category": "Claude Code",
+    "tokens": 255,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 41.7,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 204,
+    "testName": "Fix a bug (Read + Edit only)",
+    "category": "Claude Code",
+    "tokens": 266,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 55.8,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 205,
+    "testName": "Class + tests + run",
+    "category": "Claude Code",
+    "tokens": 1053,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 74.5,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 205,
+    "testName": "Class + tests + run",
+    "category": "Claude Code",
+    "tokens": 1398,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 82.1,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 205,
+    "testName": "Class + tests + run",
+    "category": "Claude Code",
+    "tokens": 824,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 71.9,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-betelgeuse",
+    "testId": 205,
+    "testName": "Class + tests + run",
+    "category": "Claude Code",
+    "tokens": 689,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 67,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 301,
+    "testName": "edit_fix with no tool restrictions (3 runs)",
+    "category": "Edit investigation",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 301,
+    "testName": "edit_fix with no tool restrictions (3 runs)",
+    "category": "Edit investigation",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "fail"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 302,
+    "testName": "Next-tool replay at the fork (8 samples per variant)",
+    "category": "Edit investigation",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na"
+  },
+  {
+    "runId": "inkling-betelgeuse",
+    "testId": 302,
+    "testName": "Next-tool replay at the fork (8 samples per variant)",
+    "category": "Edit investigation",
+    "tokens": 0,
+    "promptTokens": 0,
+    "tPerS": 0,
+    "elapsedS": 0,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 401,
+    "testName": "Technical translation (Sarvam #1)",
+    "category": "Multilingual",
+    "tokens": 6064,
+    "promptTokens": 0,
+    "tPerS": 27.49,
+    "elapsedS": 219.44,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": false
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": false
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": false
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": false
+      },
+      {
+        "label": "Odia",
+        "scriptOk": false
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": false
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": false
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": false
+      }
+    ]
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 401,
+    "testName": "Technical translation (Sarvam #1)",
+    "category": "Multilingual",
+    "tokens": 1546,
+    "promptTokens": 0,
+    "tPerS": 43.13,
+    "elapsedS": 36.55,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": false
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": true
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": false
+      },
+      {
+        "label": "Odia",
+        "scriptOk": false
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": false
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": false
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 402,
+    "testName": "Product copy (Sarvam #2)",
+    "category": "Multilingual",
+    "tokens": 10828,
+    "promptTokens": 0,
+    "tPerS": 27.27,
+    "elapsedS": 396.24,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": false
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": true
+      },
+      {
+        "label": "Odia",
+        "scriptOk": true
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": true
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": true
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 402,
+    "testName": "Product copy (Sarvam #2)",
+    "category": "Multilingual",
+    "tokens": 1848,
+    "promptTokens": 0,
+    "tPerS": 55.79,
+    "elapsedS": 33.06,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": true
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": true
+      },
+      {
+        "label": "Odia",
+        "scriptOk": true
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": false
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": true
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": false
+      }
+    ]
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 421,
+    "testName": "Encoding robustness stress test (Sarvam #21)",
+    "category": "Multilingual",
+    "tokens": 3187,
+    "promptTokens": 0,
+    "tPerS": 26.2,
+    "elapsedS": 121.68,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Plain ASCII",
+        "scriptOk": true
+      },
+      {
+        "label": "IAST Diacritics",
+        "scriptOk": true
+      },
+      {
+        "label": "Native Script",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 421,
+    "testName": "Encoding robustness stress test (Sarvam #21)",
+    "category": "Multilingual",
+    "tokens": 3634,
+    "promptTokens": 0,
+    "tPerS": 44.03,
+    "elapsedS": 84.81,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Plain ASCII",
+        "scriptOk": true
+      },
+      {
+        "label": "IAST Diacritics",
+        "scriptOk": true
+      },
+      {
+        "label": "Native Script",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 425,
+    "testName": "Romanized Indic input (Sarvam #25)",
+    "category": "Multilingual",
+    "tokens": 5382,
+    "promptTokens": 0,
+    "tPerS": 25.42,
+    "elapsedS": 211.68,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": false
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": false
+      },
+      {
+        "label": "Odia",
+        "scriptOk": true
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": true
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": true
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": false
+      }
+    ]
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 425,
+    "testName": "Romanized Indic input (Sarvam #25)",
+    "category": "Multilingual",
+    "tokens": 6102,
+    "promptTokens": 0,
+    "tPerS": 52.24,
+    "elapsedS": 121.02,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": false
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": true
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": true
+      },
+      {
+        "label": "Odia",
+        "scriptOk": true
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": true
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": true
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 426,
+    "testName": "Indic comprehension (ISRO) (Sarvam #26)",
+    "category": "Multilingual",
+    "tokens": 6834,
+    "promptTokens": 0,
+    "tPerS": 25.52,
+    "elapsedS": 267.46,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": true
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": true
+      },
+      {
+        "label": "Odia",
+        "scriptOk": true
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": true
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": true
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 426,
+    "testName": "Indic comprehension (ISRO) (Sarvam #26)",
+    "category": "Multilingual",
+    "tokens": 2924,
+    "promptTokens": 0,
+    "tPerS": 54.75,
+    "elapsedS": 53.65,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "na",
+    "subs": [
+      {
+        "label": "Hindi",
+        "scriptOk": true
+      },
+      {
+        "label": "Bengali",
+        "scriptOk": true
+      },
+      {
+        "label": "Gujarati",
+        "scriptOk": true
+      },
+      {
+        "label": "Kannada",
+        "scriptOk": true
+      },
+      {
+        "label": "Malayalam",
+        "scriptOk": true
+      },
+      {
+        "label": "Marathi",
+        "scriptOk": true
+      },
+      {
+        "label": "Odia",
+        "scriptOk": true
+      },
+      {
+        "label": "Punjabi",
+        "scriptOk": true
+      },
+      {
+        "label": "Tamil",
+        "scriptOk": true
+      },
+      {
+        "label": "Telugu",
+        "scriptOk": true
+      }
+    ]
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 408,
+    "testName": "Log parser (Python + Rust) (Sarvam #8)",
+    "category": "Code",
+    "tokens": 1397,
+    "promptTokens": 108,
+    "tPerS": 25.3,
+    "elapsedS": 55.24,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 408,
+    "testName": "Log parser (Python + Rust) (Sarvam #8)",
+    "category": "Code",
+    "tokens": 1542,
+    "promptTokens": 100,
+    "tPerS": 29.9,
+    "elapsedS": 51.5,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 409,
+    "testName": "Async fetcher (Python) (Sarvam #9)",
+    "category": "Code",
+    "tokens": 1314,
+    "promptTokens": 99,
+    "tPerS": 25.5,
+    "elapsedS": 51.5,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 409,
+    "testName": "Async fetcher (Python) (Sarvam #9)",
+    "category": "Code",
+    "tokens": 760,
+    "promptTokens": 92,
+    "tPerS": 42.7,
+    "elapsedS": 17.8,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 410,
+    "testName": "Struct conversion (Sarvam #10)",
+    "category": "Code",
+    "tokens": 1111,
+    "promptTokens": 100,
+    "tPerS": 27.2,
+    "elapsedS": 40.89,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 410,
+    "testName": "Struct conversion (Sarvam #10)",
+    "category": "Code",
+    "tokens": 1683,
+    "promptTokens": 95,
+    "tPerS": 43.6,
+    "elapsedS": 38.59,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "inkling-strata",
+    "testId": 414,
+    "testName": "Debugging (find & fix the bug) (Sarvam #14)",
+    "category": "Code",
+    "tokens": 431,
+    "promptTokens": 115,
+    "tPerS": 25.3,
+    "elapsedS": 17.07,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  },
+  {
+    "runId": "minicpm-strata",
+    "testId": 414,
+    "testName": "Debugging (find & fix the bug) (Sarvam #14)",
+    "category": "Code",
+    "tokens": 510,
+    "promptTokens": 95,
+    "tPerS": 39.4,
+    "elapsedS": 12.93,
+    "finish": "stop",
+    "runawayThink": false,
+    "validation": "pass"
+  }
+]
