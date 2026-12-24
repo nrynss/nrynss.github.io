@@ -1,0 +1,128 @@
+---
+title: "Savants Slicing Sagas"
+description: "Sagabreaker, a 4M-token context window, and 41 commas."
+date: "2026-12-24T12:00:00+05:30"
+draft: false
+showComments: true
+tags:
+  - "sagabreaker"
+  - "savant"
+  - "llm"
+  - "long-context"
+  - "hackathon"
+  - "kindread"
+---
+
+<Notice title="TL;DR">
+
+- Built [Sagabreaker](https://sagabreaker.nryn.dev) for SubQ's Contextmaxxing Competition: a reader's atlas for long books, on SubQ Savant and its 4M-token window.
+- Largest call: 3,630,042 tokens, the whole Mahabharata, 91% of the window.
+- It drew the book, forgot how to quote it, and helped fix the app that runs on it.
+- [Code](https://github.com/nrynss/sagabreaker) · [Savant in numbers](https://sagabreaker.nryn.dev/savant)
+
+</Notice>
+
+Now that the TL;DR is out of the way, let us dig into yet another episode of the ongoing saga of abusing free (?) tokens and my wallet to build supposedly billion-dollar ideas.
+
+I was a voracious reader. Once upon a time. In fact it hurts a little when people still refer to me as a big reader. Probably the last book series I was completely enamoured with was A Song of Ice and Fire. In fact, I waited until I read the books to watch the series. The only exception I made was for A Knight of the Seven Kingdoms. Otherwise, I have been pretty anal about it. I read the Lord of the Rings when I saw an announcement. I was able to grab Fellowship and Two Towers quickly from the British Library. But the news had made it far and wide in early-2000s Trivandrum when I was done with both. I had to reserve and wait for 3 months to grab the Return of the King. I digress as is tradition. This time, from the digression.
+
+I read the books. Finished the series with a sour taste in my mouth. GRRM decided to be blocked. I heard about AI. One of the things I thought about doing was to upload all text from ASOIAF and other such books to generate a novel to read. Yes. Another first thing I thought of when I heard about LLMs.
+
+![A three-panel scene from a Malayalam film: two men with moustaches talk in a bedroom, then both break into a grin](/images/karamana.webp)
+
+The meme makes sense for those who know. I will let Gemini butcher it for those who don't know.
+
+"The host says that since he doesn't have any children, these neighbors are his only source of solace. His guest playfully calls him out, reminding him that he had previously claimed a leprosy hospital and an orphanage were his only solace. Unbothered, the host brushes it off by saying that is a different solace."
+
+The big problem back then was hallucination. It still is to a large degree. But the bigger problem is context. I did try some roleplays with Llama 7B back in the day. Surprisingly knowledgeable about Westeros these small LLMs. It would invariably end up repeating stuff and craving context. There is no way I could fill the context of Claude or ChatGPT with ASOIAF and ask for stuff. They might just get spooked and ban me.
+
+So the second part of my idea of having an LLM with a large context for creative work remained an itch that I never scratched and that never bothered me. I in fact thought about it only when I heard of the 4 million context of Subquadratic's Savant. I was lucky enough to grab on to a promotional $15 credit and better yet, they decided to open it up for free for a short period.
+
+I tried some analysis and used Savant for an AI experiment I have been running. Very exciting stuff, not ready for public yet. I also used it for coding. By their own admission, it is not a strong coding model. But from my experience it did reasonably well enough in my well-defined workflows. Subquadratic also announced a contest called Contextmaxxing.
+
+Free API use without touching my $15 credits?
+
+![sonofabitchiamin](/images/mortyisin.png)
+
+I decided to build [Sagabreaker](https://sagabreaker.nryn.dev).
+
+I think the site speaks a lot for itself. Take a spin. We have a lot going on. You can actually read the book. The reader is pretty nice. It will remember where you stopped reading. I think.
+
+The Atlas feature unlocks a lot:
+
+- You can chat with Savant and get results of only the parts up to which you have read.
+- You can get information about the entire book.
+- Search results are backed with citations from the book.
+- Contradictions in the book and the AI reconciliations of these contradictions. The second part is quite surprising. It is fun to see AI as a religious apologist by itself.
+- You have a relationship explorer in Mermaid form.
+- SVG pictures of the characters and SVG scenes for chapters built by Savant.
+- 19 books with completed atlases are available. One book is written by Claude. Complete AI drivel.
+- You can upload your own book and also create an account to store these things if you wish.
+
+![Asked who murdered Enoch Drebber with only three chapters of A Study in Scarlet revealed, Savant says it couldn't find enough evidence in the visible text](/images/savant/spoiler-limit.webp)
+
+![Part of the Dracula atlas: Savant's drawing of a coach in a ruined castle courtyard with the passage it came from, above a list of story moments by chapter](/images/savant/atlas-dracula.webp)
+
+I decided to upload books from Gutenberg. ASOIAF could invite bans and a lawsuit from a fellow fat man. Claude is horrible at estimating tokens. It told me the Bible was around 3M. I didn't bother with the Mahabharata or the Ramayana at that point. Surprisingly, it came to around 1.2M. The Bhagavad Gita was much, much smaller. Some other classics were jujube stuff in comparison. So, I brought out the big gun. The Mahabharata. Ganguli's translation. 14 MB, 2,108 chapters, about 3.63M tokens. 19 calls went over 3M and 47 went over 1M.
+
+![A bar showing 3,630,042 tokens, the whole Mahabharata in one request, filling 90.75% of Savant's 4,000,000-token window](/images/savant/mahabharata-window.webp)
+
+## Savant draws
+
+No image model. Savant writes SVG. 386 chapter scenes and 200 portraits.
+
+Here are a few samples of Savant's SVGs.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin: 2rem 0;">
+  <figure style="margin: 0;">
+    <img src="/images/savant/dracula-wall.svg" alt="Jonathan watches the Count crawl face-down along the castle wall." width="320" height="200" loading="lazy" style="width: 100%; margin: 0;" />
+    <figcaption style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem;"><strong>Dracula, chapter 3.</strong> Jonathan watches the Count crawl face-down along the castle wall.</figcaption>
+  </figure>
+  <figure style="margin: 0;">
+    <img src="/images/savant/gatsby-eckleburg.svg" alt="The eyes of Doctor Eckleburg over the valley of ashes." width="320" height="200" loading="lazy" style="width: 100%; margin: 0;" />
+    <figcaption style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem;"><strong>The Great Gatsby, chapter 2.</strong> The eyes of Doctor Eckleburg over the valley of ashes.</figcaption>
+  </figure>
+  <figure style="margin: 0;">
+    <img src="/images/savant/mahabharata-bhima-kirmira.svg" alt="Bhima uproots a tree to fight Kirmira." width="320" height="200" loading="lazy" style="width: 100%; margin: 0;" />
+    <figcaption style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem;"><strong>The Mahabharata, chapter 326.</strong> Bhima uproots a tree to fight Kirmira.</figcaption>
+  </figure>
+  <figure style="margin: 0;">
+    <img src="/images/savant/mahabharata-bhima-duryodhana.svg" alt="Bhima breaks Duryodhana's thigh as Baladeva watches." width="320" height="200" loading="lazy" style="width: 100%; margin: 0;" />
+    <figcaption style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem;"><strong>The Mahabharata, chapter 1377.</strong> Bhima breaks Duryodhana's thigh as Baladeva watches.</figcaption>
+  </figure>
+  <figure style="margin: 0;">
+    <img src="/images/savant/alice-cheshire-cat.svg" alt="The Cheshire Cat." width="320" height="200" loading="lazy" style="width: 100%; margin: 0;" />
+    <figcaption style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem;"><strong>Alice in Wonderland.</strong> The Cheshire Cat.</figcaption>
+  </figure>
+  <figure style="margin: 0;">
+    <img src="/images/savant/mahabharata-gandhari.svg" alt="Gandhari, her eyes veiled." width="320" height="200" loading="lazy" style="width: 100%; margin: 0;" />
+    <figcaption style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem;"><strong>The Mahabharata.</strong> Gandhari, her eyes veiled.</figcaption>
+  </figure>
+</div>
+
+## Savant codes
+
+Savant also worked on Sagabreaker as a coding model in OpenCode: 39 sessions, mostly one session writing a change and another reviewing it. It built the two-halves reading, the drawings, and the repair for its own broken quotes. 1.19B input tokens, but 1.16B of those were cached context being re-read.
+
+## Me read whole rock. Me tell you.
+
+I was pretty much exhausted working through the weekend and couldn't do more. I got the idea of a Caveman rendition of the book. That will be coming next.
+
+Some select quotes:
+
+- Pride and Prejudice: "All tribe know true thing: man alone with pile shiny stones want mate."
+- The Gita: "Me old as rocks. Me come eat."
+
+![Four more lines retold by Savant as a caveman, from Hamlet, Genesis, Sherlock Holmes and the Bhagavad Gita, each under its original](/images/savant/caveman-quotes.webp)
+
+## Meanwhile, in a village
+
+Savant had been working tirelessly in another AI experiment of mine. It is not ready for unveiling yet. Thanks to Claude's seemingly generous resets to mask their cut on LLM research, it should be primed and ready soon.
+
+{/*
+REVIEWS
+Collect these once the post is final. Include Savant, since the post is about it.
+
+<ReviewCallout title="SubQ Savant 1.4" rating="">
+</ReviewCallout>
+*/}
